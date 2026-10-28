@@ -1,0 +1,19 @@
+# Simulation artifacts
+*.vcd
+*.vvp
+sim/*.vvp
+sim/*.vcd
+
+# OpenLane intermediate execution cache (preserves final/ tapeout deliverables)
+**/runs/
+
+# Python cache & logs
+__pycache__/
+*.pyc
+*.pyo
+
+# Editor & OS temporary files
+*~
+*.swp
+.DS_Store
+Thumbs.db

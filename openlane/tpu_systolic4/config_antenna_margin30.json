@@ -1,0 +1,21 @@
+{
+  "DESIGN_NAME": "tpu_systolic4_top",
+  "VERILOG_FILES": [
+    "dir::src/processing_element.sv",
+    "dir::src/systolic_array.sv",
+    "dir::src/tpu_systolic4_top.sv"
+  ],
+  "CLOCK_PORT": "clk",
+  "CLOCK_PERIOD": 50,
+  "CLOCK_NET": "clk",
+  "FP_CORE_UTIL": 35,
+  "FP_SIZING": "absolute",
+  "SYNTH_HIERARCHICAL": false,
+  "RUN_LINTER": true,
+  "DIE_AREA": "0 0 900 900",
+  "GRT_ANTENNA_ITERS": 10,
+  "GRT_ANTENNA_MARGIN": 30,
+  "RUN_HEURISTIC_DIODE_INSERTION": true,
+  "GPL_CELL_PADDING": 1,
+  "DPL_CELL_PADDING": 1
+}

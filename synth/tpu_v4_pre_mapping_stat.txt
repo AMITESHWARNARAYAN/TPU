@@ -1,0 +1,32 @@
+
+10. Printing statistics.
+
+=== tpu_v4_core ===
+
+   Number of wires:              19573
+   Number of wire bits:          28796
+   Number of public wires:         458
+   Number of public wire bits:    7559
+   Number of ports:                 21
+   Number of port bits:            272
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:              23346
+     $_ANDNOT_                    4504
+     $_AND_                       1003
+     $_DFFE_PN0P_                 1175
+     $_DFFE_PN1P_                    1
+     $_DFFE_PP_                   2560
+     $_DFF_PN0_                      5
+     $_DFF_PN1_                      1
+     $_MUX_                       3559
+     $_NAND_                       603
+     $_NOR_                       1094
+     $_NOT_                       2420
+     $_ORNOT_                      458
+     $_OR_                        1905
+     $_XNOR_                      1876
+     $_XOR_                       2162
+     $scopeinfo                     20
+

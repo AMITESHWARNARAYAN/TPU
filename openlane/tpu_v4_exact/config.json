@@ -1,0 +1,23 @@
+{
+  "DESIGN_NAME": "tpu_v4_core",
+  "VERILOG_FILES": [
+    "dir::src/tpu_v4_pe.sv",
+    "dir::src/tpu_v4_systolic_array.sv",
+    "dir::src/tpu_v4_vpu.sv",
+    "dir::src/tpu_v4_unified_buffer.sv",
+    "dir::src/tpu_v4_weight_buffer.sv",
+    "dir::src/tpu_v4_core.sv"
+  ],
+  "CLOCK_PORT": "clk",
+  "CLOCK_PERIOD": 25,
+  "CLOCK_NET": "clk",
+  "FP_CORE_UTIL": 30,
+  "PL_TARGET_DENSITY_PCT": 35,
+  "SYNTH_HIERARCHICAL": false,
+  "RUN_LINTER": false,
+  "GRT_ANTENNA_ITERS": 10,
+  "GRT_ANTENNA_MARGIN": 20,
+  "PDK": "sky130A",
+  "STD_CELL_LIBRARY": "sky130_fd_sc_hd"
+}
+
