@@ -1,0 +1,56 @@
+# ==============================================================================
+# Google TPU v4 Exact Architecture - ASAP7 (7nm FinFET) Synthesis Flow
+# Target PDK: ASAP7 7.5T Regular-VT (RVT), Typical-Typical (0.70V, 25C)
+# Tool: Yosys Open SYnthesis Suite
+# ==============================================================================
+
+# 1. Load ASAP7 7nm FinFET Standard Cell Liberty Timing Models
+read_liberty -lib pdk/asap7/lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib
+read_liberty -lib pdk/asap7/lib/asap7sc7p5t_INVBUF_RVT_TT_nldm_220122.lib
+read_liberty -lib pdk/asap7/lib/asap7sc7p5t_OA_RVT_TT_nldm_211120.lib
+read_liberty -lib pdk/asap7/lib/asap7sc7p5t_AO_RVT_TT_nldm_211120.lib
+read_liberty -lib pdk/asap7/lib/asap7sc7p5t_SEQ_RVT_TT_nldm_220123.lib
+
+# 2. Read SystemVerilog RTL Sources (Exact TPU v4 Core)
+read_verilog -sv \
+  rtl/tpu_v4_exact/tpu_v4_pe.sv \
+  rtl/tpu_v4_exact/tpu_v4_systolic_array.sv \
+  rtl/tpu_v4_exact/tpu_v4_vpu.sv \
+  rtl/tpu_v4_exact/tpu_v4_unified_buffer.sv \
+  rtl/tpu_v4_exact/tpu_v4_weight_buffer.sv \
+  rtl/tpu_v4_exact/tpu_v4_core.sv
+
+# 3. Elaborate and Check Hierarchy
+hierarchy -check -top tpu_v4_core
+
+# 4. Synthesize RTL to Generic Logic Gates
+synth -top tpu_v4_core -flatten
+
+# 5. Pre-mapping Technology Statistics
+tee -o synth/asap7/tpu_v4_pre_mapping_stat.txt stat
+
+# 6. Map Sequential Registers to ASAP7 7nm D-Flip-Flops
+dfflibmap -liberty pdk/asap7/lib/asap7sc7p5t_SEQ_RVT_TT_nldm_220123.lib
+
+# 7. Map Combinational Logic to ASAP7 7nm Standard Cells via ABC
+abc \
+  -liberty pdk/asap7/lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib \
+  -liberty pdk/asap7/lib/asap7sc7p5t_INVBUF_RVT_TT_nldm_220122.lib \
+  -liberty pdk/asap7/lib/asap7sc7p5t_OA_RVT_TT_nldm_211120.lib \
+  -liberty pdk/asap7/lib/asap7sc7p5t_AO_RVT_TT_nldm_211120.lib
+
+# 8. Clean and Verify Mapped Gate-Level Netlist
+clean
+check
+
+# 9. Post-mapping 7nm Cell Area & Standard Cell Statistics
+tee -o synth/asap7/tpu_v4_post_mapping_stat.txt stat \
+  -liberty pdk/asap7/lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib \
+  -liberty pdk/asap7/lib/asap7sc7p5t_INVBUF_RVT_TT_nldm_220122.lib \
+  -liberty pdk/asap7/lib/asap7sc7p5t_OA_RVT_TT_nldm_211120.lib \
+  -liberty pdk/asap7/lib/asap7sc7p5t_AO_RVT_TT_nldm_211120.lib \
+  -liberty pdk/asap7/lib/asap7sc7p5t_SEQ_RVT_TT_nldm_220123.lib
+
+# 10. Export ASAP7 Gate-Level Netlist and JSON Representation
+write_verilog -noattr synth/asap7/tpu_v4_core_asap7_netlist.v
+write_json synth/asap7/tpu_v4_core_asap7_netlist.json

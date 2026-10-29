@@ -4,6 +4,13 @@
 sim/*.vvp
 sim/*.vcd
 
+# Large PDK files and vendor submodules
+pdk/
+
+# Large synthesis JSON AST checkpoints (preserves gate-level Verilog netlists and reports)
+synth/**/*.json
+synth/*.json
+
 # OpenLane intermediate execution cache (preserves final/ tapeout deliverables)
 **/runs/
 
