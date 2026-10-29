@@ -1,0 +1,44 @@
+# ==============================================================================
+# Google TPU v4 16x16 Systolic TensorCore (256 PEs) - ASAP7 (7nm FinFET)
+# Scale: 16x16 Array, 256 Multiply-Accumulate Units (0.512 TOPS @ 1.0 GHz)
+# ==============================================================================
+
+read_liberty -lib pdk/asap7/lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib
+read_liberty -lib pdk/asap7/lib/asap7sc7p5t_INVBUF_RVT_TT_nldm_220122.lib
+read_liberty -lib pdk/asap7/lib/asap7sc7p5t_OA_RVT_TT_nldm_211120.lib
+read_liberty -lib pdk/asap7/lib/asap7sc7p5t_AO_RVT_TT_nldm_211120.lib
+read_liberty -lib pdk/asap7/lib/asap7sc7p5t_SEQ_RVT_TT_nldm_220123.lib
+
+read_verilog -sv \
+  rtl/tpu_v4_exact/tpu_v4_pe.sv \
+  rtl/tpu_v4_exact/tpu_v4_systolic_array.sv \
+  rtl/tpu_v4_exact/tpu_v4_vpu.sv \
+  rtl/tpu_v4_exact/tpu_v4_unified_buffer.sv \
+  rtl/tpu_v4_exact/tpu_v4_weight_buffer.sv \
+  rtl/tpu_v4_exact/tpu_v4_core.sv
+
+chparam -set N 16 tpu_v4_core
+hierarchy -check -top tpu_v4_core
+
+synth -top tpu_v4_core -flatten
+
+dfflibmap -liberty pdk/asap7/lib/asap7sc7p5t_SEQ_RVT_TT_nldm_220123.lib
+
+abc \
+  -liberty pdk/asap7/lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib \
+  -liberty pdk/asap7/lib/asap7sc7p5t_INVBUF_RVT_TT_nldm_220122.lib \
+  -liberty pdk/asap7/lib/asap7sc7p5t_OA_RVT_TT_nldm_211120.lib \
+  -liberty pdk/asap7/lib/asap7sc7p5t_AO_RVT_TT_nldm_211120.lib
+
+clean
+check
+
+tee -o synth/asap7_16x16/tpu_v4_core_16x16_post_stat.txt stat \
+  -liberty pdk/asap7/lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib \
+  -liberty pdk/asap7/lib/asap7sc7p5t_INVBUF_RVT_TT_nldm_220122.lib \
+  -liberty pdk/asap7/lib/asap7sc7p5t_OA_RVT_TT_nldm_211120.lib \
+  -liberty pdk/asap7/lib/asap7sc7p5t_AO_RVT_TT_nldm_211120.lib \
+  -liberty pdk/asap7/lib/asap7sc7p5t_SEQ_RVT_TT_nldm_220123.lib
+
+write_verilog -noattr synth/asap7_16x16/tpu_v4_core_16x16_asap7_netlist.v
+

@@ -36,3 +36,4 @@ jobs:
           iverilog -g2012 -s tb_tpu_v4_exact -o sim/tb_tpu_v4_exact.vvp \
             rtl/tpu_v4_exact/*.sv tb/tb_tpu_v4_exact.sv
           vvp sim/tb_tpu_v4_exact.vvp
+

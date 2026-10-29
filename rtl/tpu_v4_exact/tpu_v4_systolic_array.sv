@@ -1,12 +1,12 @@
 `timescale 1ns/1ps
 
 // ============================================================================
-// Google TPU v4 4x4 Systolic Matrix Multiply Unit (MXU)
+// Google TPU v4 Parameterized NxN Systolic Matrix Multiply Unit (MXU)
 // ============================================================================
 // Features:
-// 1. Weight-Stationary 4x4 array of PEs
-// 2. Hardware Input Skew Registers (aligns horizontal wavefront)
-// 3. Hardware Output De-skew Registers (aligns vertical result vectors)
+// 1. Weight-Stationary NxN array of Processing Elements (PEs)
+// 2. Parameterized Hardware Input Skew Buffers (Row i delayed by i cycles)
+// 3. Parameterized Hardware Output De-skew Buffers (Col j delayed by N-1-j cycles)
 // 4. Vertical weight shifting for double-buffered loading
 // ============================================================================
 
@@ -24,12 +24,12 @@ module tpu_v4_systolic_array #(
     // Weight double-buffering control
     input  logic                 weight_load_en,
     input  logic                 weight_swap,
-    input  logic [VEC_W-1:0]     weight_in, // One INT8 per column [31:0]
+    input  logic [VEC_W-1:0]     weight_in, // One INT8 per column
 
-    // Unskewed input activation vector (one INT8 per row [31:0])
+    // Unskewed input activation vector (one INT8 per row)
     input  logic [VEC_W-1:0]     act_in,
 
-    // Synchronized deskewed output partial sums (one 32-bit INT32 per col [127:0])
+    // Synchronized deskewed output partial sums (one 32-bit INT32 per col)
     output logic [ACC_VEC-1:0]   acc_out
 );
 
@@ -46,51 +46,34 @@ module tpu_v4_systolic_array #(
     endgenerate
 
     // =========================================================================
-    // 1. Input Skew Buffers (Row i delayed by i cycles)
+    // 1. Parameterized Input Skew Buffers (Row i delayed by i cycles)
     // =========================================================================
     logic signed [DATA_W-1:0] skewed_act [0:N-1];
 
-    // Row 0: 0 delay
-    assign skewed_act[0] = a_row_in[0];
-
-    // Row 1: 1 delay
-    logic signed [DATA_W-1:0] skew_r1;
-    always_ff @(posedge clk or negedge rst_n) begin
-        if (!rst_n) skew_r1 <= '0;
-        else if (enable) skew_r1 <= a_row_in[1];
-    end
-    assign skewed_act[1] = skew_r1;
-
-    // Row 2: 2 delays
-    logic signed [DATA_W-1:0] skew_r2 [0:1];
-    always_ff @(posedge clk or negedge rst_n) begin
-        if (!rst_n) begin
-            skew_r2[0] <= '0;
-            skew_r2[1] <= '0;
-        end else if (enable) begin
-            skew_r2[0] <= a_row_in[2];
-            skew_r2[1] <= skew_r2[0];
+    genvar r_idx;
+    generate
+        for (r_idx = 0; r_idx < N; r_idx++) begin : gen_skew_row
+            if (r_idx == 0) begin : gen_row0
+                assign skewed_act[0] = a_row_in[0];
+            end else begin : gen_row_delay
+                logic signed [DATA_W-1:0] skew_pipe [0:r_idx-1];
+                always_ff @(posedge clk or negedge rst_n) begin
+                    if (!rst_n) begin
+                        for (int k = 0; k < r_idx; k++) skew_pipe[k] <= '0;
+                    end else if (enable) begin
+                        skew_pipe[0] <= a_row_in[r_idx];
+                        for (int k = 1; k < r_idx; k++) begin
+                            skew_pipe[k] <= skew_pipe[k-1];
+                        end
+                    end
+                end
+                assign skewed_act[r_idx] = skew_pipe[r_idx-1];
+            end
         end
-    end
-    assign skewed_act[2] = skew_r2[1];
-
-    // Row 3: 3 delays
-    logic signed [DATA_W-1:0] skew_r3 [0:2];
-    always_ff @(posedge clk or negedge rst_n) begin
-        if (!rst_n) begin
-            skew_r3[0] <= '0;
-            skew_r3[1] <= '0;
-            skew_r3[2] <= '0;
-        end else if (enable) begin
-            skew_r3[0] <= a_row_in[3];
-            skew_r3[1] <= skew_r3[0];
-            skew_r3[2] <= skew_r3[1];
-        end
-    end
-    assign skewed_act[3] = skew_r3[2];
+    endgenerate
 
     // =========================================================================
-    // 2. 4x4 PE Array Grid Interconnections
+    // 2. NxN PE Array Grid Interconnections
     // =========================================================================
     logic signed [DATA_W-1:0] act_h   [0:N-1][0:N];   // Horizontal activations
     logic signed [ACC_W-1:0]  sum_v   [0:N][0:N-1];   // Vertical partial sums
@@ -107,7 +90,7 @@ module tpu_v4_systolic_array #(
         end
     endgenerate
 
-    // Instantiate 16 PEs
+    // Instantiate N x N PEs
     generate
         for (r = 0; r < N; r++) begin : gen_pe_row
             for (c = 0; c < N; c++) begin : gen_pe_col
@@ -135,48 +118,38 @@ module tpu_v4_systolic_array #(
     endgenerate
 
     // =========================================================================
-    // 3. Output De-skew Buffers (Col j delayed by (N - 1 - j) cycles)
+    // 3. Parameterized Output De-skew Buffers (Col j delayed by N - 1 - j cycles)
     // =========================================================================
-    // Bottom outputs exit at sum_v[N][c].
-    // Col 0 exits earliest, needs (N-1) = 3 cycles delay to align with Col 3.
+    logic signed [ACC_W-1:0] deskewed_sum [0:N-1];
 
-    // Col 0: 3 delays
-    logic signed [ACC_W-1:0] deskew_c0 [0:2];
-    always_ff @(posedge clk or negedge rst_n) begin
-        if (!rst_n) begin
-            deskew_c0[0] <= '0;
-            deskew_c0[1] <= '0;
-            deskew_c0[2] <= '0;
-        end else if (enable) begin
-            deskew_c0[0] <= sum_v[N][0];
-            deskew_c0[1] <= deskew_c0[0];
-            deskew_c0[2] <= deskew_c0[1];
+    genvar c_idx;
+    generate
+        for (c_idx = 0; c_idx < N; c_idx++) begin : gen_deskew_col
+            localparam int DELAY = N - 1 - c_idx;
+            if (DELAY == 0) begin : gen_col_nodelay
+                assign deskewed_sum[c_idx] = sum_v[N][c_idx];
+            end else begin : gen_col_delay
+                logic signed [ACC_W-1:0] deskew_pipe [0:DELAY-1];
+                always_ff @(posedge clk or negedge rst_n) begin
+                    if (!rst_n) begin
+                        for (int k = 0; k < DELAY; k++) deskew_pipe[k] <= '0;
+                    end else if (enable) begin
+                        deskew_pipe[0] <= sum_v[N][c_idx];
+                        for (int k = 1; k < DELAY; k++) begin
+                            deskew_pipe[k] <= deskew_pipe[k-1];
+                        end
+                    end
+                end
+                assign deskewed_sum[c_idx] = deskew_pipe[DELAY-1];
+            end
         end
-    end
+    endgenerate
 
-    // Col 1: 2 delays
-    logic signed [ACC_W-1:0] deskew_c1 [0:1];
-    always_ff @(posedge clk or negedge rst_n) begin
-        if (!rst_n) begin
-            deskew_c1[0] <= '0;
-            deskew_c1[1] <= '0;
-        end else if (enable) begin
-            deskew_c1[0] <= sum_v[N][1];
-            deskew_c1[1] <= deskew_c1[0];
+    // Pack aligned outputs into output bus
+    generate
+        for (i = 0; i < N; i++) begin : gen_pack_acc
+            assign acc_out[i*ACC_W +: ACC_W] = deskewed_sum[i];
         end
-    end
-
-    // Col 2: 1 delay
-    logic signed [ACC_W-1:0] deskew_c2;
-    always_ff @(posedge clk or negedge rst_n) begin
-        if (!rst_n) deskew_c2 <= '0;
-        else if (enable) deskew_c2 <= sum_v[N][2];
-    end
-
-    // Pack aligned outputs
-    assign acc_out[0*ACC_W +: ACC_W] = deskew_c0[2];
-    assign acc_out[1*ACC_W +: ACC_W] = deskew_c1[1];
-    assign acc_out[2*ACC_W +: ACC_W] = deskew_c2;
-    assign acc_out[3*ACC_W +: ACC_W] = sum_v[N][3];
+    endgenerate
 
 endmodule

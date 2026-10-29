@@ -1,0 +1,1680 @@
+OpenROAD unknown 
+Features included (+) or not (-): -GPU +GUI -Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ODB-0227] LEF file: /OpenROAD-flow-scripts/flow/platforms/asap7/lef/asap7_tech_1x_201209.lef, created 30 layers, 9 vias
+[WARNING ODB-1220] LEF file: /OpenROAD-flow-scripts/flow/platforms/asap7/lef/asap7_tech_1x_201209.lef, rounded 36 conversions that are not on the 1000 DBU/micron grid (first: 0.01825 um -> 18 DBU near line 126). 4000 DBU/micron would represent them exactly.
+[INFO ODB-0227] LEF file: /OpenROAD-flow-scripts/flow/platforms/asap7/lef/asap7sc7p5t_28_R_1x_220121a.lef, created 212 library cells
+[INFO ODB-0394] Duplicate site asap7sc7p5t in asap7sc7p5t_28_L_1x_220121a already seen in asap7sc7p5t_28_R_1x_220121a
+[INFO ODB-0227] LEF file: /OpenROAD-flow-scripts/flow/platforms/asap7/lef/asap7sc7p5t_28_L_1x_220121a.lef, created 212 library cells
+[WARNING STA-1212] pdk/asap7/lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 13178, timing group from output port.
+[WARNING STA-1212] pdk/asap7/lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 13211, timing group from output port.
+[WARNING STA-1212] pdk/asap7/lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 13244, timing group from output port.
+[WARNING STA-1212] pdk/asap7/lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 13277, timing group from output port.
+[WARNING STA-1212] pdk/asap7/lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 13310, timing group from output port.
+[WARNING STA-1212] pdk/asap7/lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 13343, timing group from output port.
+[WARNING STA-1212] pdk/asap7/lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 13376, timing group from output port.
+[WARNING STA-1212] pdk/asap7/lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 14772, timing group from output port.
+[WARNING STA-1212] pdk/asap7/lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 14805, timing group from output port.
+[WARNING STA-1212] pdk/asap7/lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib line 14838, timing group from output port.
+[WARNING STA-1212] pdk/asap7/lib/asap7sc7p5t_SIMPLE_LVT_TT_nldm_211120.lib line 13178, timing group from output port.
+[WARNING STA-1212] pdk/asap7/lib/asap7sc7p5t_SIMPLE_LVT_TT_nldm_211120.lib line 13211, timing group from output port.
+[WARNING STA-1212] pdk/asap7/lib/asap7sc7p5t_SIMPLE_LVT_TT_nldm_211120.lib line 13244, timing group from output port.
+[WARNING STA-1212] pdk/asap7/lib/asap7sc7p5t_SIMPLE_LVT_TT_nldm_211120.lib line 13277, timing group from output port.
+[WARNING STA-1212] pdk/asap7/lib/asap7sc7p5t_SIMPLE_LVT_TT_nldm_211120.lib line 13310, timing group from output port.
+[WARNING STA-1212] pdk/asap7/lib/asap7sc7p5t_SIMPLE_LVT_TT_nldm_211120.lib line 13343, timing group from output port.
+[WARNING STA-1212] pdk/asap7/lib/asap7sc7p5t_SIMPLE_LVT_TT_nldm_211120.lib line 13376, timing group from output port.
+[WARNING STA-1212] pdk/asap7/lib/asap7sc7p5t_SIMPLE_LVT_TT_nldm_211120.lib line 14772, timing group from output port.
+[WARNING STA-1212] pdk/asap7/lib/asap7sc7p5t_SIMPLE_LVT_TT_nldm_211120.lib line 14805, timing group from output port.
+[WARNING STA-1212] pdk/asap7/lib/asap7sc7p5t_SIMPLE_LVT_TT_nldm_211120.lib line 14838, timing group from output port.
+[INFO RSZ-0027] Inserted 813 HB3xp67_ASAP7_75t_R input buffers.
+[INFO RSZ-0028] Inserted 130 HB3xp67_ASAP7_75t_R output buffers.
+[WARNING EST-0027] no estimated parasitics. Using wire load models.
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
+---------------------------------------------------------------------
+        0 |    +12.4% |       0 |   15960 |         42227 |    301850
+    final |    +12.4% |       0 |   15960 |         42227 |         0
+---------------------------------------------------------------------
+[INFO RSZ-0038] Inserted 15960 buffers in 42227 nets.
+[INFO RSZ-0504] Runtime: 64.87s
+[WARNING EST-0027] no estimated parasitics. Using wire load models.
+[INFO RSZ-0100] Repair move sequence: UnbufferMove VtSwapMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove 
+[INFO RSZ-0094] Found 654 endpoints with setup violations.
+[INFO RSZ-0099] Repairing 654 out of 654 (100.00%) violating endpoints...
+   Iter   | Removed | Resized | Inserted | Cloned |  Pin  |   Area   |    WNS   |    TNS     |  Viol  |  Worst
+          | Buffers |  Gates  | Buffers  |  Gates | Swaps |          |          |            | Endpts | Endpoint
+------------------------------------------------------------------------------------------------------------------------------
+       0* |       0 |       0 |        0 |      0 |     0 |    +0.0% | -142.832 |   -29942.1 |    654 | _540028_/D
+      10* |       0 |       9 |        0 |      0 |     0 |    +0.0% | -112.372 |   -29393.3 |    654 | _549533_/D
+      20* |       0 |      19 |        0 |      0 |     0 |    +0.0% | -105.553 |   -28866.8 |    654 | _549253_/D
+      30* |       0 |      29 |        0 |      0 |     0 |    +0.0% |  -99.236 |   -28334.5 |    654 | _548141_/D
+      40* |       0 |      39 |        0 |      0 |     0 |    +0.0% |  -94.260 |   -28050.2 |    654 | _548365_/D
+      50* |       0 |      49 |        0 |      0 |     0 |    +0.0% |  -91.649 |   -27679.3 |    654 | _547477_/D
+      60* |       0 |      58 |        0 |      0 |     1 |    +0.0% |  -89.992 |   -27215.6 |    654 | _547533_/D
+      70* |       0 |      68 |        0 |      0 |     1 |    +0.0% |  -89.000 |   -26887.6 |    654 | _551253_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+      80* |       0 |      78 |        0 |      0 |     1 |    +0.0% |  -86.862 |   -26623.0 |    654 | _551917_/D
+      90* |       0 |      87 |        0 |      0 |     2 |    +0.0% |  -84.832 |   -26296.0 |    654 | _548861_/D
+     100* |       0 |      96 |        0 |      0 |     3 |    +0.0% |  -83.381 |   -25920.4 |    654 | _548141_/D
+     110* |       0 |     106 |        0 |      0 |     3 |    +0.0% |  -80.917 |   -25606.4 |    654 | _553245_/D
+     120* |       0 |     116 |        0 |      0 |     3 |    +0.0% |  -79.958 |   -25235.8 |    654 | _540850_/D
+     130* |       0 |     125 |        0 |      0 |     4 |    +0.0% |  -78.199 |   -24958.0 |    654 | _547701_/D
+     140* |       0 |     134 |        0 |      0 |     5 |    +0.0% |  -77.092 |   -24716.6 |    654 | _550469_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+     150* |       0 |     143 |        0 |      0 |     6 |    +0.0% |  -75.707 |   -24509.0 |    654 | _549917_/D
+     160* |       0 |     152 |        0 |      0 |     7 |    +0.0% |  -75.101 |   -24213.5 |    654 | _556469_/D
+     170* |       0 |     161 |        0 |      0 |     8 |    +0.0% |  -74.174 |   -23987.7 |    654 | _551917_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488887_/Y
+     180* |       0 |     170 |        0 |      0 |     9 |    +0.0% |  -73.217 |   -23825.3 |    654 | _551917_/D
+     190* |       0 |     179 |        0 |      0 |    10 |    +0.0% |  -72.419 |   -23561.7 |    654 | _554357_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488887_/Y
+     200* |       0 |     189 |        0 |      0 |    10 |    +0.0% |  -71.326 |   -23254.1 |    654 | _547029_/D
+     210* |       0 |     198 |        0 |      0 |    11 |    +0.0% |  -70.304 |   -22937.0 |    654 | _549029_/D
+     220* |       0 |     208 |        0 |      0 |    11 |    +0.0% |  -68.888 |   -22681.9 |    654 | _546973_/D
+     230* |       0 |     217 |        0 |      0 |    12 |    +0.0% |  -67.694 |   -22488.6 |    654 | _548533_/D
+     240* |       0 |     226 |        0 |      0 |    13 |    +0.0% |  -66.624 |   -22299.9 |    654 | _546589_/D
+     250* |       0 |     236 |        0 |      0 |    13 |    +0.0% |  -66.182 |   -22023.8 |    654 | _548141_/D
+     260* |       0 |     246 |        0 |      0 |    13 |    +0.0% |  -65.477 |   -21814.0 |    654 | _553861_/D
+     270* |       0 |     256 |        0 |      0 |    13 |    +0.0% |  -65.087 |   -21626.3 |    654 | _549637_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488887_/Y
+     280* |       0 |     266 |        0 |      0 |    13 |    +0.0% |  -63.934 |   -21348.7 |    654 | _555357_/D
+     290* |       0 |     275 |        0 |      0 |    14 |    +0.0% |  -62.993 |   -20991.2 |    654 | _548645_/D
+     300* |       0 |     284 |        0 |      0 |    15 |    +0.0% |  -62.719 |   -20710.2 |    654 | _555797_/D
+     310* |       0 |     294 |        0 |      0 |    15 |    +0.0% |  -61.429 |   -20453.3 |    654 | _550085_/D
+     320* |       0 |     303 |        0 |      0 |    16 |    +0.0% |  -60.685 |   -20234.0 |    654 | _548029_/D
+     330* |       0 |     312 |        0 |      0 |    17 |    +0.0% |  -59.994 |   -19987.6 |    654 | _547917_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _302154_/Y
+     340* |       0 |     322 |        0 |      0 |    17 |    +0.0% |  -58.997 |   -19696.6 |    654 | _546973_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _330913_/Y
+     350* |       0 |     332 |        0 |      0 |    17 |    +0.0% |  -58.317 |   -19496.9 |    654 | _554525_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488887_/Y
+     360* |       0 |     339 |        0 |      0 |    20 |    +0.0% |  -57.267 |   -19280.5 |    654 | _540788_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _322294_/Y
+     370* |       0 |     349 |        0 |      0 |    20 |    +0.0% |  -56.474 |   -19041.7 |    654 | _549365_/D
+     380* |       0 |     359 |        0 |      0 |    20 |    +0.0% |  -55.894 |   -18820.8 |    654 | _546141_/D
+     390* |       0 |     369 |        0 |      0 |    20 |    +0.0% |  -55.228 |   -18546.1 |    654 | _546197_/D
+     400* |       0 |     379 |        0 |      0 |    20 |    +0.0% |  -54.964 |   -18264.4 |    654 | _555797_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _302154_/Y
+     410* |       0 |     388 |        0 |      0 |    21 |    +0.0% |  -54.219 |   -17955.9 |    654 | _553917_/D
+     420* |       0 |     397 |        0 |      0 |    22 |    +0.0% |  -53.529 |   -17767.5 |    654 | _556581_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _490897_/Y
+     430* |       0 |     405 |        0 |      0 |    24 |    +0.0% |  -52.933 |   -17491.9 |    654 | _550917_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _319146_/Y
+     440* |       0 |     414 |        0 |      0 |    25 |    +0.0% |  -52.118 |   -17235.0 |    654 | _552804_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _322294_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _322527_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _330913_/Y
+     450* |       0 |     423 |        0 |      0 |    26 |    +0.0% |  -51.596 |   -17019.7 |    654 | _540027_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488912_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488887_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488907_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488912_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488887_/Y
+     460* |       0 |     432 |        0 |      0 |    27 |    +0.0% |  -51.433 |   -16817.8 |    654 | _548805_/D
+     470* |       0 |     442 |        0 |      0 |    27 |    +0.0% |  -50.685 |   -16514.1 |    654 | _553861_/D
+     480* |       0 |     451 |        0 |      0 |    28 |    +0.0% |  -49.825 |   -16305.3 |    654 | _549861_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488887_/Y
+     490* |       0 |     459 |        0 |      0 |    30 |    +0.0% |  -49.114 |   -16078.9 |    654 | _549973_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _310520_/Y
+     500* |       0 |     468 |        0 |      0 |    31 |    +0.0% |  -50.129 |   -15912.3 |    654 | _555469_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _397812_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _309101_/Y
+     510* |       0 |     477 |        0 |      0 |    32 |    +0.0% |  -48.098 |   -15714.8 |    654 | _546141_/D
+     520* |       0 |     487 |        0 |      0 |    32 |    +0.0% |  -47.450 |   -15453.3 |    654 | _540788_/D
+     530* |       0 |     496 |        0 |      0 |    33 |    +0.0% |  -47.063 |   -15239.3 |    654 | _549029_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _302154_/Y
+     540* |       0 |     505 |        0 |      0 |    34 |    +0.0% |  -46.262 |   -14930.5 |    654 | _555413_/D
+     550* |       0 |     515 |        0 |      0 |    34 |    +0.0% |  -45.813 |   -14713.7 |    654 | _554637_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _323112_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _490897_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _414282_/Y
+     560* |       0 |     525 |        0 |      0 |    34 |    +0.0% |  -45.458 |   -14511.5 |    654 | _546365_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _319146_/Y
+     570* |       0 |     535 |        0 |      0 |    34 |    +0.0% |  -44.977 |   -14300.0 |    654 | _553245_/D
+     580* |       0 |     544 |        0 |      0 |    35 |    +0.0% |  -44.160 |   -14037.1 |    654 | _547973_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _322294_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _322527_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _330913_/Y
+     590* |       0 |     553 |        0 |      0 |    36 |    +0.0% |  -43.611 |   -13777.1 |    654 | _547253_/D
+     600* |       0 |     563 |        0 |      0 |    36 |    +0.0% |  -42.881 |   -13564.5 |    654 | _548029_/D
+     610* |       0 |     573 |        0 |      0 |    36 |    +0.0% |  -42.354 |   -13363.8 |    654 | _555469_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _397812_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _309101_/Y
+     620* |       0 |     581 |        0 |      0 |    38 |    +0.0% |  -42.016 |   -13221.0 |    654 | _549253_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488887_/Y
+     630* |       0 |     590 |        0 |      0 |    39 |    +0.0% |  -41.561 |   -13008.4 |    654 | _547917_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _395890_/Y
+     640* |       0 |     599 |        0 |      0 |    40 |    +0.0% |  -41.230 |   -12837.7 |    654 | _546701_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _397812_/Y
+     650* |       0 |     608 |        0 |      0 |    41 |    +0.0% |  -40.859 |   -12595.3 |    654 | _555797_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _309101_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _323112_/Y
+     660* |       0 |     617 |        0 |      0 |    42 |    +0.0% |  -40.467 |   -12353.2 |    654 | _553301_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _310520_/Y
+     670* |       0 |     625 |        0 |      0 |    44 |    +0.0% |  -39.557 |   -12237.4 |    654 | _547365_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _302154_/Y
+     680* |       0 |     635 |        0 |      0 |    44 |    +0.0% |  -38.970 |   -12086.3 |    654 | _547917_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _490897_/Y
+     690* |       0 |     645 |        0 |      0 |    44 |    +0.0% |  -38.603 |   -11949.0 |    654 | _546421_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _313030_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _414282_/Y
+     700* |       0 |     655 |        0 |      0 |    44 |    +0.0% |  -38.322 |   -11753.1 |    654 | _546645_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _490897_/Y
+     710* |       0 |     665 |        0 |      0 |    44 |    +0.0% |  -37.751 |   -11533.3 |    654 | _551085_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _319146_/Y
+     720* |       0 |     674 |        0 |      0 |    45 |    +0.0% |  -37.387 |   -11320.3 |    654 | _555077_/D
+     730* |       0 |     683 |        0 |      0 |    46 |    +0.0% |  -36.846 |   -11057.0 |    654 | _550365_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _395890_/Y
+     740* |       0 |     692 |        0 |      0 |    47 |    +0.0% |  -35.994 |   -10891.1 |    654 | _540794_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _328988_/Y
+     750* |       0 |     699 |        0 |      0 |    50 |    +0.0% |  -35.526 |   -10728.7 |    654 | _547861_/D
+     760* |       0 |     709 |        0 |      0 |    50 |    +0.0% |  -35.139 |   -10520.3 |    654 | _548477_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _310520_/Y
+     770* |       0 |     718 |        0 |      0 |    51 |    +0.0% |  -34.778 |   -10335.7 |    654 | _546029_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _515836_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _322294_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _322527_/Y
+     780* |       0 |     727 |        0 |      0 |    52 |    +0.0% |  -34.391 |   -10178.8 |    654 | _550973_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _330913_/Y
+     790* |       0 |     737 |        0 |      0 |    52 |    +0.0% |  -33.954 |   -10029.4 |    654 | _547973_/D
+     800* |       0 |     746 |        0 |      0 |    53 |    +0.0% |  -33.522 |    -9893.8 |    654 | _548197_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _373516_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _313030_/Y
+     810* |       0 |     755 |        0 |      0 |    54 |    +0.0% |  -33.254 |    -9762.5 |    654 | _547701_/D
+     820* |       0 |     765 |        0 |      0 |    54 |    +0.0% |  -32.529 |    -9527.1 |    654 | _551197_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _527819_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488887_/Y
+     830* |       0 |     773 |        0 |      0 |    56 |    +0.0% |  -32.774 |    -9430.7 |    654 | _540027_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _397812_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _302154_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _309101_/Y
+     840* |       0 |     783 |        0 |      0 |    56 |    +0.0% |  -31.673 |    -9181.7 |    654 | _540863_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _323112_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _319146_/Y
+     850* |       0 |     793 |        0 |      0 |    56 |    +0.0% |  -31.172 |    -9027.9 |    654 | _547589_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488887_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488887_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488884_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488887_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488884_/Y
+     860* |       0 |     801 |        0 |      0 |    58 |    +0.0% |  -36.438 |    -8987.6 |    654 | _540027_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488884_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488887_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _414282_/Y
+     870* |       0 |     810 |        0 |      0 |    59 |    +0.0% |  -30.598 |    -8796.7 |    654 | _553357_/D
+     880* |       0 |     820 |        0 |      0 |    59 |    +0.0% |  -30.177 |    -8662.9 |    654 | _552637_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _293791_/Y
+     890* |       0 |     830 |        0 |      0 |    59 |    +0.0% |  -29.906 |    -8492.2 |    654 | _540752_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _310520_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _537662_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488884_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488887_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488884_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488887_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488876_/Y
+     900* |       0 |     838 |        0 |      0 |    61 |    +0.0% |  -29.610 |    -8321.4 |    654 | _548645_/D
+     910* |       0 |     848 |        0 |      0 |    61 |    +0.0% |  -29.288 |    -8172.8 |    654 | _553917_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _490897_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488884_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+     920* |       0 |     857 |        0 |      0 |    62 |    +0.0% |  -28.631 |    -8018.4 |    654 | _540838_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _395890_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _396134_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488884_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+     930* |       0 |     867 |        0 |      0 |    62 |    +0.0% |  -28.111 |    -7803.9 |    654 | _555133_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488884_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+     940* |       0 |     877 |        0 |      0 |    62 |    +0.0% |  -27.652 |    -7659.5 |    654 | _540794_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _421782_/Y
+     950* |       0 |     887 |        0 |      0 |    62 |    +0.0% |  -27.303 |    -7468.2 |    654 | _547029_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488884_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+     960* |       0 |     896 |        0 |      0 |    63 |    +0.0% |  -27.065 |    -7349.3 |    654 | _540027_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488884_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _515836_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488884_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+     970* |       0 |     906 |        0 |      0 |    63 |    +0.0% |  -26.703 |    -7184.4 |    654 | _540027_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488884_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+     980* |       0 |     916 |        0 |      0 |    63 |    +0.0% |  -26.305 |    -6996.8 |    654 | _553413_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _328988_/Y
+     990* |       0 |     926 |        0 |      0 |    63 |    +0.0% |  -26.056 |    -6804.0 |    654 | _550309_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _527819_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _397583_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _397812_/Y
+    1000* |       0 |     934 |        0 |      0 |    65 |    +0.0% |  -25.707 |    -6660.9 |    654 | _547421_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _313030_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _309101_/Y
+    1010* |       0 |     944 |        0 |      0 |    65 |    +0.0% |  -25.324 |    -6520.4 |    654 | _550973_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _330913_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488884_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488887_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488876_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _322294_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _322527_/Y
+    1020* |       0 |     953 |        0 |      0 |    66 |    +0.0% |  -24.788 |    -6372.6 |    654 | _557020_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _320608_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _293791_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _373516_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _537662_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _323112_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _323344_/Y
+    1030* |       0 |     961 |        0 |      0 |    68 |    +0.0% |  -23.867 |    -6250.3 |    654 | _552917_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _302154_/Y
+    1040* |       0 |     971 |        0 |      0 |    68 |    +0.0% |  -23.517 |    -6066.3 |    654 | _547589_/D
+    1050* |       0 |     981 |        0 |      0 |    68 |    +0.0% |  -23.326 |    -5953.3 |    654 | _553028_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _533699_/Y
+    1060* |       0 |     991 |        0 |      0 |    68 |    +0.0% |  -22.820 |    -5726.8 |    654 | _546589_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _519428_/Y
+    1070* |       0 |    1000 |        0 |      0 |    69 |    +0.0% |  -22.494 |    -5619.5 |    654 | _556581_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488884_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _373516_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _374115_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _538492_/Y
+    1080* |       0 |    1010 |        0 |      0 |    69 |    +0.0% |  -22.268 |    -5516.9 |    654 | _554525_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488884_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _310520_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _374115_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _319146_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488884_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+    1090* |       0 |    1020 |        0 |      0 |    69 |    +0.0% |  -22.031 |    -5437.7 |    654 | _549197_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488884_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488887_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488876_/Y
+    1100* |       0 |    1029 |        0 |      0 |    70 |    +0.0% |  -21.741 |    -5357.0 |    654 | _548861_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _374591_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488884_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488884_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488887_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488876_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488884_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+    1110* |       0 |    1039 |        0 |      0 |    70 |    +0.0% |  -21.319 |    -5249.7 |    654 | _540743_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _395890_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _396134_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488884_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _414282_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488884_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488887_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488876_/Y
+    1120* |       0 |    1049 |        0 |      0 |    70 |    +0.0% |  -21.022 |    -5153.7 |    654 | _553693_/D
+    1130* |       0 |    1058 |        0 |      0 |    71 |    +0.0% |  -20.492 |    -4894.3 |    654 | _555133_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _414282_/Y
+    1140* |       0 |    1068 |        0 |      0 |    71 |    +0.0% |  -20.085 |    -4797.9 |    654 | _556795_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488887_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488884_/Y
+    1150* |       0 |    1078 |        0 |      0 |    71 |    +0.0% |  -19.785 |    -4695.6 |    654 | _549365_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _292958_/Y
+    1160* |       0 |    1088 |        0 |      0 |    71 |    +0.0% |  -19.515 |    -4546.9 |    654 | _540838_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _513544_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _421782_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488887_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488884_/Y
+    1170* |       0 |    1098 |        0 |      0 |    71 |    +0.0% |  -19.155 |    -4375.8 |    654 | _540794_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _490897_/Y
+    1180* |       0 |    1108 |        0 |      0 |    71 |    +0.0% |  -18.794 |    -4232.7 |    654 | _540862_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _537179_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _319146_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _396978_/Y
+    1190* |       0 |    1117 |        0 |      0 |    72 |    +0.0% |  -18.339 |    -4151.0 |    654 | _547197_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _528665_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _536230_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _397583_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _397812_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _397583_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _397812_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _397855_/Y
+    1200* |       0 |    1125 |        0 |      0 |    74 |    +0.0% |  -17.972 |    -4077.4 |    654 | _548085_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _309101_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _309101_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _309144_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _322294_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _322527_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _328988_/Y
+    1210* |       0 |    1133 |        0 |      0 |    76 |    +0.0% |  -17.539 |    -4011.7 |    654 | _540027_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488887_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488884_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _313030_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _527819_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _320608_/Y
+    1220* |       0 |    1142 |        0 |      0 |    77 |    +0.0% |  -17.305 |    -3883.8 |    654 | _546533_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _293791_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _538492_/Y
+    1230* |       0 |    1151 |        0 |      0 |    78 |    +0.0% |  -16.998 |    -3818.2 |    654 | _550973_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _330913_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _331274_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _537662_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _515836_/Y
+    1240* |       0 |    1161 |        0 |      0 |    78 |    +0.0% |  -16.663 |    -3634.6 |    654 | _547589_/D
+    1250* |       0 |    1171 |        0 |      0 |    78 |    +0.0% |  -16.372 |    -3464.4 |    654 | _546973_/D
+    1260* |       0 |    1181 |        0 |      0 |    78 |    +0.0% |  -15.870 |    -3355.9 |    654 | _557469_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _519428_/Y
+    1270* |       0 |    1191 |        0 |      0 |    78 |    +0.0% |  -15.689 |    -3268.7 |    654 | _546253_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488887_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488884_/Y
+    1280* |       0 |    1201 |        0 |      0 |    78 |    +0.0% |  -15.286 |    -3158.1 |    654 | _547533_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _533699_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _519428_/Y
+    1290* |       0 |    1211 |        0 |      0 |    78 |    +0.0% |  -14.818 |    -3075.8 |    654 | _548645_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _295692_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _414282_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _537179_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _302154_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _302154_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _302435_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _302762_/Y
+    1300* |       0 |    1220 |        0 |      0 |    79 |    +0.0% |  -14.570 |    -2962.9 |    654 | _554133_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _374591_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _329845_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _323112_/Y
+    1310* |       0 |    1230 |        0 |      0 |    79 |    +0.0% |  -14.282 |    -2892.8 |    654 | _540027_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488884_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488887_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488876_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _292958_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488884_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488887_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488876_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _397583_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _397812_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _374115_/Y
+    1320* |       0 |    1240 |        0 |      0 |    79 |    +0.0% |  -13.963 |    -2826.0 |    654 | _550749_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _292115_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488884_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _309101_/Y
+    1330* |       0 |    1249 |        0 |      0 |    80 |    +0.0% |  -13.628 |    -2717.3 |    654 | _548309_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488884_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+    1340* |       0 |    1259 |        0 |      0 |    80 |    +0.0% |  -13.396 |    -2635.9 |    654 | _540027_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488884_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488884_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _319146_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _319146_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _319189_/Y
+    1350* |       0 |    1267 |        0 |      0 |    82 |    +0.0% |  -12.908 |    -2593.1 |    654 | _540027_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488884_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488887_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _310520_/Y
+    1360* |       0 |    1277 |        0 |      0 |    82 |    +0.0% |  -12.679 |    -2517.4 |    654 | _540814_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488884_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488887_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488876_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488884_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488887_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488876_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488904_/Y
+    1370* |       0 |    1285 |        0 |      0 |    84 |    +0.0% |  -12.303 |    -2357.4 |    654 | _555853_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _328988_/Y
+    1380* |       0 |    1295 |        0 |      0 |    84 |    +0.0% |  -12.011 |    -2259.8 |    654 | _549365_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _490897_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _513544_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _395890_/Y
+    1390* |       0 |    1305 |        0 |      0 |    84 |    +0.0% |  -11.773 |    -2140.5 |    654 | _550029_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _524816_/Y
+    1400* |       0 |    1315 |        0 |      0 |    84 |    +0.0% |  -11.230 |    -2044.9 |    654 | _554693_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _421782_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _318303_/Y
+    1410* |       0 |    1325 |        0 |      0 |    84 |    +0.0% |  -10.856 |    -1963.3 |    654 | _555965_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _330913_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _331274_/Y
+    1420* |       0 |    1334 |        0 |      0 |    85 |    +0.0% |  -10.536 |    -1829.2 |    654 | _552085_/D
+    1430* |       0 |    1344 |        0 |      0 |    85 |    +0.0% |  -10.263 |    -1707.7 |    654 | _555797_/D
+    1430* |       0 |    1344 |        0 |      0 |    85 |    +0.0% |  -10.263 |    -1707.7 |    654 | _555797_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488884_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488887_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488876_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488904_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488884_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488887_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488876_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488904_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _489196_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488884_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488887_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488876_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488904_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _489196_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488884_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488884_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488887_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488876_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488904_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _489196_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488884_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488887_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488876_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488904_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _489196_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488884_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488887_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488876_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488904_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488884_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488887_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488876_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488904_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488884_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+    1440* |       0 |    1351 |        0 |      0 |    87 |    +0.0% |  -10.263 |    -1676.2 |    654 | _555797_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488884_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488884_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488887_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488876_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488904_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488884_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488884_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488887_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488876_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488904_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488884_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488884_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488882_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488887_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488876_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _488904_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _489062_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _489196_/Y
+    1448* |       0 |    1358 |        0 |      0 |    88 |    +0.0% |  -10.263 |    -1670.7 |    654 | _555797_/D
+    1449* |       0 |    1358 |        0 |      0 |    88 |    +0.0% |  -10.263 |    -1670.7 |    654 | _555797_/D
+    1450* |       0 |    1358 |        0 |      0 |    88 |    +0.0% |  -10.263 |    -1670.7 |    654 | _555797_/D
+    1450* |       0 |    1358 |        0 |      0 |    88 |    +0.0% |  -10.263 |    -1670.7 |    654 | _555797_/D
+    1451* |       0 |    1358 |        0 |      0 |    88 |    +0.0% |  -10.263 |    -1670.7 |    654 | _555797_/D
+    1452* |       0 |    1358 |        0 |      0 |    88 |    +0.0% |  -10.263 |    -1670.7 |    654 | _555797_/D
+    1453* |       0 |    1358 |        0 |      0 |    88 |    +0.0% |  -10.263 |    -1670.7 |    654 | _555797_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _330913_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _331274_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _331013_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _330913_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _330913_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _331274_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _331013_/Y
+    1457* |       0 |    1360 |        0 |      0 |    89 |    +0.0% |  -10.263 |    -1667.1 |    654 | _555797_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _322294_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _322527_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _322294_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _322527_/Y
+    1460* |       0 |    1361 |        0 |      0 |    90 |    +0.0% |  -10.263 |    -1657.1 |    654 | _555797_/D
+    1460* |       0 |    1361 |        0 |      0 |    90 |    +0.0% |  -10.263 |    -1657.1 |    654 | _555797_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _527819_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _527819_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _527589_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _527819_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _527589_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _527819_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _527862_/Y
+    1465* |       0 |    1363 |        0 |      0 |    92 |    +0.0% |  -10.263 |    -1647.7 |    654 | _555797_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _519199_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _519428_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _519199_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _519428_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _519471_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _519199_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _519428_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _519796_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _519428_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _519796_/Y
+    1470* |       0 |    1365 |        0 |      0 |    94 |    +0.0% |  -10.263 |    -1639.5 |    654 | _555797_/D
+    1470* |       0 |    1365 |        0 |      0 |    94 |    +0.0% |  -10.263 |    -1639.5 |    654 | _555797_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _397583_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _397812_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _397812_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _398177_/Y
+    1473* |       0 |    1367 |        0 |      0 |    94 |    +0.0% |  -10.263 |    -1633.9 |    654 | _555797_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _309101_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _309466_/Y
+    1475* |       0 |    1368 |        0 |      0 |    94 |    +0.0% |  -10.263 |    -1628.6 |    654 | _555797_/D
+    1478* |       0 |    1370 |        0 |      0 |    94 |    +0.0% |  -10.263 |    -1602.3 |    654 | _555797_/D
+    1479* |       0 |    1370 |        0 |      0 |    94 |    +0.0% |  -10.263 |    -1602.3 |    654 | _555797_/D
+    1480* |       0 |    1370 |        0 |      0 |    94 |    +0.0% |  -10.263 |    -1602.3 |    654 | _555797_/D
+    1480* |       0 |    1370 |        0 |      0 |    94 |    +0.0% |  -10.263 |    -1602.3 |    654 | _555797_/D
+    1481* |       0 |    1370 |        0 |      0 |    94 |    +0.0% |  -10.263 |    -1602.3 |    654 | _555797_/D
+    1482* |       0 |    1370 |        0 |      0 |    94 |    +0.0% |  -10.263 |    -1602.3 |    654 | _555797_/D
+    1483* |       0 |    1370 |        0 |      0 |    94 |    +0.0% |  -10.263 |    -1602.3 |    654 | _555797_/D
+    1484* |       0 |    1370 |        0 |      0 |    94 |    +0.0% |  -10.263 |    -1602.3 |    654 | _555797_/D
+    1487* |       0 |    1372 |        0 |      0 |    94 |    +0.0% |  -10.263 |    -1593.5 |    654 | _555797_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _295692_/Y
+    1489* |       0 |    1373 |        0 |      0 |    94 |    +0.0% |  -10.263 |    -1586.4 |    654 | _555797_/D
+    1490* |       0 |    1373 |        0 |      0 |    94 |    +0.0% |  -10.263 |    -1586.4 |    654 | _555797_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _497009_/Y
+    1493* |       0 |    1376 |        0 |      0 |    94 |    +0.0% |  -10.263 |    -1527.0 |    654 | _555797_/D
+    1494* |       0 |    1376 |        0 |      0 |    94 |    +0.0% |  -10.263 |    -1527.0 |    654 | _555797_/D
+    1495* |       0 |    1376 |        0 |      0 |    94 |    +0.0% |  -10.263 |    -1527.0 |    654 | _555797_/D
+    1496* |       0 |    1376 |        0 |      0 |    94 |    +0.0% |  -10.263 |    -1527.0 |    654 | _555797_/D
+    1497* |       0 |    1376 |        0 |      0 |    94 |    +0.0% |  -10.263 |    -1527.0 |    654 | _555797_/D
+    1498* |       0 |    1376 |        0 |      0 |    94 |    +0.0% |  -10.263 |    -1527.0 |    654 | _555797_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _319146_/Y
+    1500* |       0 |    1377 |        0 |      0 |    94 |    +0.0% |  -10.263 |    -1518.6 |    654 | _555797_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _319146_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _319511_/Y
+    1501* |       0 |    1378 |        0 |      0 |    94 |    +0.0% |  -10.263 |    -1518.0 |    654 | _555797_/D
+    1503* |       0 |    1379 |        0 |      0 |    94 |    +0.0% |  -10.263 |    -1512.9 |    654 | _555797_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _490897_/Y
+    1505* |       0 |    1380 |        0 |      0 |    94 |    +0.0% |  -10.263 |    -1499.1 |    654 | _555797_/D
+    1506* |       0 |    1380 |        0 |      0 |    94 |    +0.0% |  -10.263 |    -1499.1 |    654 | _555797_/D
+    1507* |       0 |    1380 |        0 |      0 |    94 |    +0.0% |  -10.263 |    -1499.1 |    654 | _555797_/D
+    1508* |       0 |    1380 |        0 |      0 |    94 |    +0.0% |  -10.263 |    -1499.1 |    654 | _555797_/D
+    1509* |       0 |    1380 |        0 |      0 |    94 |    +0.0% |  -10.263 |    -1499.1 |    654 | _555797_/D
+    1510* |       0 |    1380 |        0 |      0 |    94 |    +0.0% |  -10.263 |    -1499.1 |    654 | _555797_/D
+    1510* |       0 |    1380 |        0 |      0 |    94 |    +0.0% |  -10.263 |    -1499.1 |    654 | _555797_/D
+    1511* |       0 |    1380 |        0 |      0 |    94 |    +0.0% |  -10.263 |    -1499.1 |    654 | _555797_/D
+    1512* |       0 |    1380 |        0 |      0 |    94 |    +0.0% |  -10.263 |    -1499.1 |    654 | _555797_/D
+    1514* |       0 |    1381 |        0 |      0 |    94 |    +0.0% |  -10.263 |    -1491.4 |    654 | _555797_/D
+    1516* |       0 |    1382 |        0 |      0 |    94 |    +0.0% |  -10.263 |    -1485.7 |    654 | _555797_/D
+    1517* |       0 |    1382 |        0 |      0 |    94 |    +0.0% |  -10.263 |    -1485.7 |    654 | _555797_/D
+    1518* |       0 |    1382 |        0 |      0 |    94 |    +0.0% |  -10.263 |    -1485.7 |    654 | _555797_/D
+    1520* |       0 |    1383 |        0 |      0 |    94 |    +0.0% |  -10.263 |    -1478.7 |    654 | _555797_/D
+    1520* |       0 |    1383 |        0 |      0 |    94 |    +0.0% |  -10.263 |    -1478.7 |    654 | _555797_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _374115_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _374115_/Y
+    1523* |       0 |    1385 |        0 |      0 |    94 |    +0.0% |  -10.263 |    -1471.1 |    654 | _555797_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _532960_/Y
+    1525* |       0 |    1386 |        0 |      0 |    94 |    +0.0% |  -10.263 |    -1463.5 |    654 | _555797_/D
+    1526* |       0 |    1386 |        0 |      0 |    94 |    +0.0% |  -10.263 |    -1463.5 |    654 | _555797_/D
+    1528* |       0 |    1386 |        0 |      0 |    95 |    +0.0% |  -10.263 |    -1458.3 |    654 | _555797_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _414282_/Y
+    1530* |       0 |    1387 |        0 |      0 |    95 |    +0.0% |  -10.263 |    -1452.6 |    654 | _555797_/D
+    1530* |       0 |    1387 |        0 |      0 |    95 |    +0.0% |  -10.263 |    -1452.6 |    654 | _555797_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _317427_/Y
+    1533* |       0 |    1388 |        0 |      0 |    96 |    +0.0% |  -10.263 |    -1449.2 |    654 | _555797_/D
+    1534* |       0 |    1388 |        0 |      0 |    96 |    +0.0% |  -10.263 |    -1449.2 |    654 | _555797_/D
+    1535* |       0 |    1388 |        0 |      0 |    96 |    +0.0% |  -10.263 |    -1449.2 |    654 | _555797_/D
+    1537* |       0 |    1389 |        0 |      0 |    96 |    +0.0% |  -10.263 |    -1446.4 |    654 | _555797_/D
+    1538* |       0 |    1389 |        0 |      0 |    96 |    +0.0% |  -10.263 |    -1446.4 |    654 | _555797_/D
+    1539* |       0 |    1389 |        0 |      0 |    96 |    +0.0% |  -10.263 |    -1446.4 |    654 | _555797_/D
+    1540* |       0 |    1389 |        0 |      0 |    96 |    +0.0% |  -10.263 |    -1446.4 |    654 | _555797_/D
+    1540* |       0 |    1389 |        0 |      0 |    96 |    +0.0% |  -10.263 |    -1446.4 |    654 | _555797_/D
+    1541* |       0 |    1389 |        0 |      0 |    96 |    +0.0% |  -10.263 |    -1446.4 |    654 | _555797_/D
+    1542* |       0 |    1389 |        0 |      0 |    96 |    +0.0% |  -10.263 |    -1446.4 |    654 | _555797_/D
+    1543* |       0 |    1389 |        0 |      0 |    96 |    +0.0% |  -10.263 |    -1446.4 |    654 | _555797_/D
+    1544* |       0 |    1389 |        0 |      0 |    96 |    +0.0% |  -10.263 |    -1446.4 |    654 | _555797_/D
+    1545* |       0 |    1389 |        0 |      0 |    96 |    +0.0% |  -10.263 |    -1446.4 |    654 | _555797_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _528665_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _528665_/Y
+    1548* |       0 |    1391 |        0 |      0 |    96 |    +0.0% |  -10.263 |    -1437.6 |    654 | _555797_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _536230_/Y
+    1550* |       0 |    1392 |        0 |      0 |    96 |    +0.0% |  -10.263 |    -1431.4 |    654 | _555797_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _536230_/Y
+    1551* |       0 |    1393 |        0 |      0 |    96 |    +0.0% |  -10.263 |    -1428.7 |    654 | _555797_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _395890_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _396134_/Y
+    1553* |       0 |    1394 |        0 |      0 |    96 |    +0.0% |  -10.263 |    -1424.6 |    654 | _555797_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _396978_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _396978_/Y
+    1556* |       0 |    1396 |        0 |      0 |    96 |    +0.0% |  -10.263 |    -1415.7 |    654 | _555797_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _533699_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _533699_/Y
+    1560* |       0 |    1399 |        0 |      0 |    96 |    +0.0% |  -10.263 |    -1408.6 |    654 | _555797_/D
+    1560* |       0 |    1399 |        0 |      0 |    96 |    +0.0% |  -10.263 |    -1408.6 |    654 | _555797_/D
+    1562* |       0 |    1400 |        0 |      0 |    96 |    +0.0% |  -10.263 |    -1401.9 |    654 | _555797_/D
+    1564* |       0 |    1401 |        0 |      0 |    96 |    +0.0% |  -10.263 |    -1398.2 |    654 | _555797_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _323112_/Y
+    1566* |       0 |    1402 |        0 |      0 |    96 |    +0.0% |  -10.263 |    -1391.1 |    654 | _555797_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _329845_/Y
+    1568* |       0 |    1403 |        0 |      0 |    96 |    +0.0% |  -10.263 |    -1384.5 |    654 | _555797_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _335237_/Y
+    1570* |       0 |    1404 |        0 |      0 |    96 |    +0.0% |  -10.263 |    -1380.4 |    654 | _555797_/D
+    1570* |       0 |    1404 |        0 |      0 |    96 |    +0.0% |  -10.263 |    -1380.4 |    654 | _555797_/D
+    1573* |       0 |    1406 |        0 |      0 |    96 |    +0.0% |  -10.263 |    -1372.1 |    654 | _555797_/D
+    1574* |       0 |    1406 |        0 |      0 |    96 |    +0.0% |  -10.263 |    -1372.1 |    654 | _555797_/D
+    1575* |       0 |    1406 |        0 |      0 |    96 |    +0.0% |  -10.263 |    -1372.1 |    654 | _555797_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _302154_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _302435_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _302762_/Y
+    1577* |       0 |    1407 |        0 |      0 |    96 |    +0.0% |  -10.263 |    -1365.5 |    654 | _555797_/D
+    1580* |       0 |    1409 |        0 |      0 |    96 |    +0.0% |  -10.263 |    -1358.3 |    654 | _555797_/D
+    1580* |       0 |    1409 |        0 |      0 |    96 |    +0.0% |  -10.263 |    -1358.3 |    654 | _555797_/D
+    1583* |       0 |    1411 |        0 |      0 |    96 |    +0.0% |  -10.263 |    -1353.6 |    654 | _555797_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _374591_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _374591_/Y
+    1586* |       0 |    1413 |        0 |      0 |    96 |    +0.0% |  -10.263 |    -1347.0 |    654 | _555797_/D
+    1588* |       0 |    1414 |        0 |      0 |    96 |    +0.0% |  -10.263 |    -1341.5 |    654 | _555797_/D
+    1590* |       0 |    1415 |        0 |      0 |    96 |    +0.0% |  -10.263 |    -1337.9 |    654 | _555797_/D
+    1592* |       0 |    1417 |        0 |      0 |    96 |    +0.0% |  -10.263 |    -1334.7 |    654 | _555797_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _314119_/Y
+    1595* |       0 |    1419 |        0 |      0 |    96 |    +0.0% |  -10.263 |    -1326.8 |    654 | _555797_/D
+    1597* |       0 |    1420 |        0 |      0 |    96 |    +0.0% |  -10.263 |    -1325.5 |    654 | _555797_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _328988_/Y
+    1599* |       0 |    1421 |        0 |      0 |    96 |    +0.0% |  -10.263 |    -1320.8 |    654 | _555797_/D
+    1600* |       0 |    1421 |        0 |      0 |    96 |    +0.0% |  -10.263 |    -1320.8 |    654 | _555797_/D
+    1600* |       0 |    1421 |        0 |      0 |    96 |    +0.0% |  -10.263 |    -1320.8 |    654 | _555797_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _513544_/Y
+    1602* |       0 |    1422 |        0 |      0 |    96 |    +0.0% |  -10.263 |    -1315.1 |    654 | _555797_/D
+    1605* |       0 |    1424 |        0 |      0 |    96 |    +0.0% |  -10.263 |    -1306.6 |    654 | _555797_/D
+    1606* |       0 |    1424 |        0 |      0 |    96 |    +0.0% |  -10.263 |    -1306.6 |    654 | _555797_/D
+    1608* |       0 |    1425 |        0 |      0 |    96 |    +0.0% |  -10.263 |    -1299.3 |    654 | _555797_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _537179_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _537437_/Y
+    1610* |       0 |    1426 |        0 |      0 |    96 |    +0.0% |  -10.263 |    -1292.9 |    654 | _555797_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _537179_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _537437_/Y
+    1611* |       0 |    1427 |        0 |      0 |    96 |    +0.0% |  -10.263 |    -1292.8 |    654 | _555797_/D
+    1612* |       0 |    1427 |        0 |      0 |    96 |    +0.0% |  -10.263 |    -1292.8 |    654 | _555797_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _304070_/Y
+    1615* |       0 |    1429 |        0 |      0 |    96 |    +0.0% |  -10.263 |    -1283.7 |    654 | _555797_/D
+    1618* |       0 |    1431 |        0 |      0 |    96 |    +0.0% |  -10.263 |    -1274.2 |    654 | _555797_/D
+    1619* |       0 |    1431 |        0 |      0 |    96 |    +0.0% |  -10.263 |    -1274.2 |    654 | _555797_/D
+    1620* |       0 |    1431 |        0 |      0 |    96 |    +0.0% |  -10.263 |    -1274.2 |    654 | _555797_/D
+    1620* |       0 |    1431 |        0 |      0 |    96 |    +0.0% |  -10.263 |    -1274.2 |    654 | _555797_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _526246_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _526506_/Y
+    1623* |       0 |    1433 |        0 |      0 |    96 |    +0.0% |  -10.263 |    -1264.8 |    654 | _555797_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _495137_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _495168_/Y
+    1626* |       0 |    1434 |        0 |      0 |    97 |    +0.0% |  -10.263 |    -1238.5 |    654 | _555797_/D
+    1627* |       0 |    1434 |        0 |      0 |    97 |    +0.0% |  -10.263 |    -1238.5 |    654 | _555797_/D
+    1628* |       0 |    1434 |        0 |      0 |    97 |    +0.0% |  -10.263 |    -1238.5 |    654 | _555797_/D
+    1629* |       0 |    1434 |        0 |      0 |    97 |    +0.0% |  -10.263 |    -1238.5 |    654 | _555797_/D
+    1630* |       0 |    1434 |        0 |      0 |    97 |    +0.0% |  -10.263 |    -1238.5 |    654 | _555797_/D
+    1630* |       0 |    1434 |        0 |      0 |    97 |    +0.0% |  -10.263 |    -1238.5 |    654 | _555797_/D
+    1631* |       0 |    1434 |        0 |      0 |    97 |    +0.0% |  -10.263 |    -1238.5 |    654 | _555797_/D
+    1632* |       0 |    1434 |        0 |      0 |    97 |    +0.0% |  -10.263 |    -1238.5 |    654 | _555797_/D
+    1633* |       0 |    1434 |        0 |      0 |    97 |    +0.0% |  -10.263 |    -1238.5 |    654 | _555797_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _402502_/Y
+    1639* |       0 |    1438 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1228.3 |    654 | _549805_/D
+    1640* |       0 |    1438 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1228.3 |    654 | _549805_/D
+    1641* |       0 |    1439 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1224.9 |    654 | _549805_/D
+    1642* |       0 |    1439 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1224.9 |    654 | _549805_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _525401_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _525661_/Y
+    1645* |       0 |    1441 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1217.9 |    654 | _549805_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _310520_/Y
+    1647* |       0 |    1442 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1212.4 |    654 | _549805_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _524816_/Y
+    1649* |       0 |    1443 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1207.3 |    654 | _549805_/D
+    1650* |       0 |    1443 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1207.3 |    654 | _549805_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _492762_/Y
+    1651* |       0 |    1444 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1181.9 |    654 | _549805_/D
+    1652* |       0 |    1444 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1181.9 |    654 | _549805_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _320608_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _320608_/Y
+    1655* |       0 |    1446 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1172.5 |    654 | _549805_/D
+    1658* |       0 |    1448 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1164.5 |    654 | _549805_/D
+    1659* |       0 |    1448 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1164.5 |    654 | _549805_/D
+    1660* |       0 |    1448 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1164.5 |    654 | _549805_/D
+    1660* |       0 |    1448 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1164.5 |    654 | _549805_/D
+    1661* |       0 |    1448 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1164.5 |    654 | _549805_/D
+    1662* |       0 |    1448 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1164.5 |    654 | _549805_/D
+    1663* |       0 |    1448 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1164.5 |    654 | _549805_/D
+    1667* |       0 |    1451 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1119.6 |    654 | _549805_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _518960_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _518960_/Y
+    1670* |       0 |    1453 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1111.6 |    654 | _549805_/D
+    1670* |       0 |    1453 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1111.6 |    654 | _549805_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _318303_/Y
+    1672* |       0 |    1454 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1108.1 |    654 | _549805_/D
+    1674* |       0 |    1455 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1101.1 |    654 | _549805_/D
+    1675* |       0 |    1455 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1101.1 |    654 | _549805_/D
+    1676* |       0 |    1455 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1101.1 |    654 | _549805_/D
+    1677* |       0 |    1455 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1101.1 |    654 | _549805_/D
+    1678* |       0 |    1455 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1101.1 |    654 | _549805_/D
+    1680* |       0 |    1456 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1095.0 |    654 | _549805_/D
+    1680* |       0 |    1456 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1095.0 |    654 | _549805_/D
+    1681* |       0 |    1456 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1095.0 |    654 | _549805_/D
+    1682* |       0 |    1456 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1095.0 |    654 | _549805_/D
+    1683* |       0 |    1456 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1095.0 |    654 | _549805_/D
+    1684* |       0 |    1456 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1095.0 |    654 | _549805_/D
+    1685* |       0 |    1456 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1095.0 |    654 | _549805_/D
+    1686* |       0 |    1456 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1095.0 |    654 | _549805_/D
+    1687* |       0 |    1456 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1095.0 |    654 | _549805_/D
+    1688* |       0 |    1456 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1095.0 |    654 | _549805_/D
+    1689* |       0 |    1456 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1095.0 |    654 | _549805_/D
+    1690* |       0 |    1456 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1095.0 |    654 | _549805_/D
+    1690* |       0 |    1456 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1095.0 |    654 | _549805_/D
+    1693* |       0 |    1458 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1051.0 |    654 | _549805_/D
+    1694* |       0 |    1458 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1051.0 |    654 | _549805_/D
+    1695* |       0 |    1458 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1051.0 |    654 | _549805_/D
+    1696* |       0 |    1458 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1051.0 |    654 | _549805_/D
+    1697* |       0 |    1458 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1051.0 |    654 | _549805_/D
+    1698* |       0 |    1458 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1051.0 |    654 | _549805_/D
+    1699* |       0 |    1458 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1051.0 |    654 | _549805_/D
+    1700* |       0 |    1458 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1051.0 |    654 | _549805_/D
+    1702* |       0 |    1460 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1041.5 |    654 | _549805_/D
+    1705* |       0 |    1462 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1037.0 |    654 | _549805_/D
+    1706* |       0 |    1462 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1037.0 |    654 | _549805_/D
+    1707* |       0 |    1462 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1037.0 |    654 | _549805_/D
+    1708* |       0 |    1462 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1037.0 |    654 | _549805_/D
+    1710* |       0 |    1463 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1031.9 |    654 | _549805_/D
+    1710* |       0 |    1463 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1031.9 |    654 | _549805_/D
+    1711* |       0 |    1463 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1031.9 |    654 | _549805_/D
+    1712* |       0 |    1463 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1031.9 |    654 | _549805_/D
+    1714* |       0 |    1464 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1025.7 |    654 | _549805_/D
+    1715* |       0 |    1464 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1025.7 |    654 | _549805_/D
+    1717* |       0 |    1465 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1018.1 |    654 | _549805_/D
+    1718* |       0 |    1465 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1018.1 |    654 | _549805_/D
+    1719* |       0 |    1465 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1018.1 |    654 | _549805_/D
+    1720* |       0 |    1465 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1018.1 |    654 | _549805_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _293791_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _293791_/Y
+    1722* |       0 |    1467 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1008.2 |    654 | _549805_/D
+    1724* |       0 |    1468 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1002.5 |    654 | _549805_/D
+    1725* |       0 |    1468 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1002.5 |    654 | _549805_/D
+    1726* |       0 |    1468 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1002.5 |    654 | _549805_/D
+    1727* |       0 |    1468 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1002.5 |    654 | _549805_/D
+    1728* |       0 |    1468 |        0 |      0 |    98 |    +0.0% |  -10.240 |    -1002.5 |    654 | _549805_/D
+    1730* |       0 |    1469 |        0 |      0 |    98 |    +0.0% |  -10.240 |     -996.8 |    654 | _549805_/D
+    1730* |       0 |    1469 |        0 |      0 |    98 |    +0.0% |  -10.240 |     -996.8 |    654 | _549805_/D
+    1732* |       0 |    1470 |        0 |      0 |    98 |    +0.0% |  -10.240 |     -990.5 |    654 | _549805_/D
+    1733* |       0 |    1470 |        0 |      0 |    98 |    +0.0% |  -10.240 |     -990.5 |    654 | _549805_/D
+    1734* |       0 |    1470 |        0 |      0 |    98 |    +0.0% |  -10.240 |     -990.5 |    654 | _549805_/D
+    1735* |       0 |    1470 |        0 |      0 |    98 |    +0.0% |  -10.240 |     -990.5 |    654 | _549805_/D
+    1736* |       0 |    1470 |        0 |      0 |    98 |    +0.0% |  -10.240 |     -990.5 |    654 | _549805_/D
+    1738* |       0 |    1471 |        0 |      0 |    98 |    +0.0% |  -10.240 |     -987.2 |    654 | _549805_/D
+    1740* |       0 |    1472 |        0 |      0 |    98 |    +0.0% |  -10.240 |     -980.6 |    654 | _549805_/D
+    1740* |       0 |    1472 |        0 |      0 |    98 |    +0.0% |  -10.240 |     -980.6 |    654 | _549805_/D
+    1742* |       0 |    1473 |        0 |      0 |    98 |    +0.0% |  -10.240 |     -974.1 |    654 | _549805_/D
+    1744* |       0 |    1474 |        0 |      0 |    98 |    +0.0% |  -10.240 |     -967.5 |    654 | _549805_/D
+    1746* |       0 |    1475 |        0 |      0 |    98 |    +0.0% |  -10.240 |     -959.2 |    654 | _549805_/D
+    1748* |       0 |    1476 |        0 |      0 |    98 |    +0.0% |  -10.240 |     -953.8 |    654 | _549805_/D
+    1750* |       0 |    1477 |        0 |      0 |    98 |    +0.0% |  -10.240 |     -948.2 |    654 | _549805_/D
+    1750* |       0 |    1477 |        0 |      0 |    98 |    +0.0% |  -10.240 |     -948.2 |    654 | _549805_/D
+    1751* |       0 |    1477 |        0 |      0 |    98 |    +0.0% |  -10.240 |     -948.2 |    654 | _549805_/D
+    1752* |       0 |    1477 |        0 |      0 |    98 |    +0.0% |  -10.240 |     -948.2 |    654 | _549805_/D
+    1755* |       0 |    1478 |        0 |      0 |    99 |    +0.0% |  -10.240 |     -939.0 |    654 | _549805_/D
+    1758* |       0 |    1480 |        0 |      0 |    99 |    +0.0% |  -10.240 |     -891.0 |    654 | _549805_/D
+    1759* |       0 |    1480 |        0 |      0 |    99 |    +0.0% |  -10.240 |     -891.0 |    654 | _549805_/D
+    1760* |       0 |    1480 |        0 |      0 |    99 |    +0.0% |  -10.240 |     -891.0 |    654 | _549805_/D
+    1760* |       0 |    1480 |        0 |      0 |    99 |    +0.0% |  -10.240 |     -891.0 |    654 | _549805_/D
+    1761* |       0 |    1480 |        0 |      0 |    99 |    +0.0% |  -10.240 |     -891.0 |    654 | _549805_/D
+    1762* |       0 |    1480 |        0 |      0 |    99 |    +0.0% |  -10.240 |     -891.0 |    654 | _549805_/D
+    1763* |       0 |    1480 |        0 |      0 |    99 |    +0.0% |  -10.240 |     -891.0 |    654 | _549805_/D
+    1764* |       0 |    1480 |        0 |      0 |    99 |    +0.0% |  -10.240 |     -891.0 |    654 | _549805_/D
+    1765* |       0 |    1480 |        0 |      0 |    99 |    +0.0% |  -10.240 |     -891.0 |    654 | _549805_/D
+    1766* |       0 |    1480 |        0 |      0 |    99 |    +0.0% |  -10.240 |     -891.0 |    654 | _549805_/D
+    1768* |       0 |    1481 |        0 |      0 |    99 |    +0.0% |  -10.240 |     -886.8 |    654 | _549805_/D
+    1770* |       0 |    1482 |        0 |      0 |    99 |    +0.0% |  -10.240 |     -878.7 |    654 | _549805_/D
+    1771* |       0 |    1483 |        0 |      0 |    99 |    +0.0% |  -10.240 |     -877.3 |    654 | _549805_/D
+    1772* |       0 |    1483 |        0 |      0 |    99 |    +0.0% |  -10.240 |     -877.3 |    654 | _549805_/D
+    1774* |       0 |    1484 |        0 |      0 |    99 |    +0.0% |  -10.240 |     -872.8 |    654 | _549805_/D
+    1778* |       0 |    1487 |        0 |      0 |    99 |    +0.0% |  -10.240 |     -869.9 |    654 | _549805_/D
+    1779* |       0 |    1487 |        0 |      0 |    99 |    +0.0% |  -10.240 |     -869.9 |    654 | _549805_/D
+    1780* |       0 |    1487 |        0 |      0 |    99 |    +0.0% |  -10.240 |     -869.9 |    654 | _549805_/D
+    1780* |       0 |    1487 |        0 |      0 |    99 |    +0.0% |  -10.240 |     -869.9 |    654 | _549805_/D
+    1781* |       0 |    1487 |        0 |      0 |    99 |    +0.0% |  -10.240 |     -869.9 |    654 | _549805_/D
+    1782* |       0 |    1487 |        0 |      0 |    99 |    +0.0% |  -10.240 |     -869.9 |    654 | _549805_/D
+    1783* |       0 |    1487 |        0 |      0 |    99 |    +0.0% |  -10.240 |     -869.9 |    654 | _549805_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _515836_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _515836_/Y
+    1786* |       0 |    1489 |        0 |      0 |    99 |    +0.0% |  -10.240 |     -861.5 |    654 | _549805_/D
+    1787* |       0 |    1489 |        0 |      0 |    99 |    +0.0% |  -10.240 |     -861.5 |    654 | _549805_/D
+    1788* |       0 |    1489 |        0 |      0 |    99 |    +0.0% |  -10.240 |     -861.5 |    654 | _549805_/D
+    1790* |       0 |    1490 |        0 |      0 |    99 |    +0.0% |  -10.240 |     -856.6 |    654 | _549805_/D
+    1790* |       0 |    1490 |        0 |      0 |    99 |    +0.0% |  -10.240 |     -856.6 |    654 | _549805_/D
+    1792* |       0 |    1491 |        0 |      0 |    99 |    +0.0% |  -10.240 |     -849.9 |    654 | _549805_/D
+    1794* |       0 |    1492 |        0 |      0 |    99 |    +0.0% |  -10.240 |     -843.2 |    654 | _549805_/D
+    1796* |       0 |    1493 |        0 |      0 |    99 |    +0.0% |  -10.240 |     -837.2 |    654 | _549805_/D
+    1797* |       0 |    1493 |        0 |      0 |    99 |    +0.0% |  -10.240 |     -837.2 |    654 | _549805_/D
+    1798* |       0 |    1493 |        0 |      0 |    99 |    +0.0% |  -10.240 |     -837.2 |    654 | _549805_/D
+    1799* |       0 |    1493 |        0 |      0 |    99 |    +0.0% |  -10.240 |     -837.2 |    654 | _549805_/D
+    1800* |       0 |    1493 |        0 |      0 |    99 |    +0.0% |  -10.240 |     -837.2 |    654 | _549805_/D
+    1802* |       0 |    1494 |        0 |      0 |   100 |    +0.0% |  -10.240 |     -800.3 |    654 | _549805_/D
+    1803* |       0 |    1494 |        0 |      0 |   100 |    +0.0% |  -10.240 |     -800.3 |    654 | _549805_/D
+    1804* |       0 |    1494 |        0 |      0 |   100 |    +0.0% |  -10.240 |     -800.3 |    654 | _549805_/D
+    1805* |       0 |    1494 |        0 |      0 |   100 |    +0.0% |  -10.240 |     -800.3 |    654 | _549805_/D
+    1806* |       0 |    1494 |        0 |      0 |   100 |    +0.0% |  -10.240 |     -800.3 |    654 | _549805_/D
+    1809* |       0 |    1496 |        0 |      0 |   100 |    +0.0% |  -10.240 |     -791.6 |    654 | _549805_/D
+    1810* |       0 |    1496 |        0 |      0 |   100 |    +0.0% |  -10.240 |     -791.6 |    654 | _549805_/D
+    1810* |       0 |    1496 |        0 |      0 |   100 |    +0.0% |  -10.240 |     -791.6 |    654 | _549805_/D
+    1811* |       0 |    1496 |        0 |      0 |   100 |    +0.0% |  -10.240 |     -791.6 |    654 | _549805_/D
+    1812* |       0 |    1496 |        0 |      0 |   100 |    +0.0% |  -10.240 |     -791.6 |    654 | _549805_/D
+    1815* |       0 |    1498 |        0 |      0 |   100 |    +0.0% |  -10.240 |     -786.5 |    654 | _549805_/D
+    1816* |       0 |    1498 |        0 |      0 |   100 |    +0.0% |  -10.240 |     -786.5 |    654 | _549805_/D
+    1817* |       0 |    1498 |        0 |      0 |   100 |    +0.0% |  -10.240 |     -786.5 |    654 | _549805_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _313030_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _313030_/Y
+    1820* |       0 |    1500 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -776.2 |    654 | _556413_/D
+    1820* |       0 |    1500 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -776.2 |    654 | _556413_/D
+    1822* |       0 |    1501 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -771.8 |    654 | _556413_/D
+    1824* |       0 |    1502 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -768.0 |    654 | _556413_/D
+    1826* |       0 |    1503 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -764.1 |    654 | _556413_/D
+    1828* |       0 |    1504 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -760.3 |    654 | _556413_/D
+    1829* |       0 |    1504 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -760.3 |    654 | _556413_/D
+    1830* |       0 |    1504 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -760.3 |    654 | _556413_/D
+    1831* |       0 |    1505 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -757.6 |    654 | _556413_/D
+    1833* |       0 |    1506 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -754.1 |    654 | _556413_/D
+    1835* |       0 |    1507 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -746.1 |    654 | _556413_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _537662_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _537662_/Y
+    1838* |       0 |    1509 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -736.5 |    654 | _556413_/D
+    1839* |       0 |    1509 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -736.5 |    654 | _556413_/D
+    1840* |       0 |    1509 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -736.5 |    654 | _556413_/D
+    1841* |       0 |    1510 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -729.5 |    654 | _556413_/D
+    1842* |       0 |    1510 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -729.5 |    654 | _556413_/D
+    1843* |       0 |    1510 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -729.5 |    654 | _556413_/D
+    1844* |       0 |    1510 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -729.5 |    654 | _556413_/D
+    1845* |       0 |    1510 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -729.5 |    654 | _556413_/D
+    1846* |       0 |    1510 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -729.5 |    654 | _556413_/D
+    1847* |       0 |    1510 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -729.5 |    654 | _556413_/D
+    1848* |       0 |    1510 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -729.5 |    654 | _556413_/D
+    1849* |       0 |    1510 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -729.5 |    654 | _556413_/D
+    1850* |       0 |    1510 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -729.5 |    654 | _556413_/D
+    1850* |       0 |    1510 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -729.5 |    654 | _556413_/D
+    1851* |       0 |    1510 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -729.5 |    654 | _556413_/D
+    1855* |       0 |    1513 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -719.8 |    654 | _556413_/D
+    1856* |       0 |    1513 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -719.8 |    654 | _556413_/D
+    1857* |       0 |    1513 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -719.8 |    654 | _556413_/D
+    1858* |       0 |    1513 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -719.8 |    654 | _556413_/D
+    1859* |       0 |    1513 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -719.8 |    654 | _556413_/D
+    1860* |       0 |    1513 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -719.8 |    654 | _556413_/D
+    1860* |       0 |    1513 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -719.8 |    654 | _556413_/D
+    1862* |       0 |    1514 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -714.4 |    654 | _556413_/D
+    1864* |       0 |    1515 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -712.6 |    654 | _556413_/D
+    1866* |       0 |    1516 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -705.6 |    654 | _556413_/D
+    1868* |       0 |    1517 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -699.9 |    654 | _556413_/D
+    1870* |       0 |    1518 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -695.4 |    654 | _556413_/D
+    1870* |       0 |    1518 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -695.4 |    654 | _556413_/D
+    1871* |       0 |    1518 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -695.4 |    654 | _556413_/D
+    1872* |       0 |    1518 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -695.4 |    654 | _556413_/D
+    1873* |       0 |    1518 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -695.4 |    654 | _556413_/D
+    1874* |       0 |    1518 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -695.4 |    654 | _556413_/D
+    1875* |       0 |    1518 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -695.4 |    654 | _556413_/D
+    1876* |       0 |    1518 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -695.4 |    654 | _556413_/D
+    1877* |       0 |    1518 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -695.4 |    654 | _556413_/D
+    1878* |       0 |    1518 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -695.4 |    654 | _556413_/D
+    1880* |       0 |    1519 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -688.9 |    654 | _556413_/D
+    1880* |       0 |    1519 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -688.9 |    654 | _556413_/D
+    1882* |       0 |    1520 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -682.5 |    654 | _556413_/D
+    1883* |       0 |    1520 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -682.5 |    654 | _556413_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _538492_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _538492_/Y
+    1886* |       0 |    1522 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -673.1 |    654 | _556413_/D
+    1887* |       0 |    1522 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -673.1 |    654 | _556413_/D
+    1888* |       0 |    1522 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -673.1 |    654 | _556413_/D
+    1890* |       0 |    1523 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -668.3 |    654 | _556413_/D
+    1890* |       0 |    1523 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -668.3 |    654 | _556413_/D
+    1892* |       0 |    1524 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -663.6 |    654 | _556413_/D
+    1894* |       0 |    1525 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -659.0 |    654 | _556413_/D
+    1895* |       0 |    1525 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -659.0 |    654 | _556413_/D
+    1896* |       0 |    1525 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -659.0 |    654 | _556413_/D
+    1897* |       0 |    1525 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -659.0 |    654 | _556413_/D
+    1898* |       0 |    1525 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -659.0 |    654 | _556413_/D
+    1899* |       0 |    1525 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -659.0 |    654 | _556413_/D
+    1900* |       0 |    1525 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -659.0 |    654 | _556413_/D
+    1900* |       0 |    1525 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -659.0 |    654 | _556413_/D
+    1902* |       0 |    1526 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -656.0 |    654 | _556413_/D
+    1904* |       0 |    1527 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -649.6 |    654 | _556413_/D
+    1906* |       0 |    1528 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -646.9 |    654 | _556413_/D
+    1907* |       0 |    1528 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -646.9 |    654 | _556413_/D
+    1908* |       0 |    1528 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -646.9 |    654 | _556413_/D
+    1909* |       0 |    1528 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -646.9 |    654 | _556413_/D
+    1910* |       0 |    1528 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -646.9 |    654 | _556413_/D
+    1910* |       0 |    1528 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -646.9 |    654 | _556413_/D
+    1911* |       0 |    1528 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -646.9 |    654 | _556413_/D
+    1913* |       0 |    1529 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -631.8 |    654 | _556413_/D
+    1914* |       0 |    1529 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -631.8 |    654 | _556413_/D
+    1915* |       0 |    1529 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -631.8 |    654 | _556413_/D
+    1917* |       0 |    1530 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -622.6 |    654 | _556413_/D
+    1918* |       0 |    1530 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -622.6 |    654 | _556413_/D
+    1919* |       0 |    1530 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -622.6 |    654 | _556413_/D
+    1920* |       0 |    1530 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -622.6 |    654 | _556413_/D
+    1920* |       0 |    1530 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -622.6 |    654 | _556413_/D
+    1921* |       0 |    1530 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -622.6 |    654 | _556413_/D
+    1922* |       0 |    1530 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -622.6 |    654 | _556413_/D
+    1923* |       0 |    1530 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -622.6 |    654 | _556413_/D
+    1924* |       0 |    1530 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -622.6 |    654 | _556413_/D
+    1925* |       0 |    1530 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -622.6 |    654 | _556413_/D
+    1926* |       0 |    1530 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -622.6 |    654 | _556413_/D
+    1927* |       0 |    1530 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -622.6 |    654 | _556413_/D
+    1928* |       0 |    1530 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -622.6 |    654 | _556413_/D
+    1930* |       0 |    1531 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -620.2 |    654 | _556413_/D
+    1930* |       0 |    1531 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -620.2 |    654 | _556413_/D
+    1932* |       0 |    1532 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -612.7 |    654 | _556413_/D
+    1934* |       0 |    1533 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -603.5 |    654 | _556413_/D
+    1935* |       0 |    1533 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -603.5 |    654 | _556413_/D
+    1936* |       0 |    1533 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -603.5 |    654 | _556413_/D
+    1937* |       0 |    1533 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -603.5 |    654 | _556413_/D
+    1938* |       0 |    1533 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -603.5 |    654 | _556413_/D
+    1940* |       0 |    1534 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -596.9 |    654 | _556413_/D
+    1940* |       0 |    1534 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -596.9 |    654 | _556413_/D
+    1941* |       0 |    1534 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -596.9 |    654 | _556413_/D
+    1943* |       0 |    1535 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -591.2 |    654 | _556413_/D
+    1944* |       0 |    1535 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -591.2 |    654 | _556413_/D
+    1945* |       0 |    1535 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -591.2 |    654 | _556413_/D
+    1946* |       0 |    1535 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -591.2 |    654 | _556413_/D
+    1947* |       0 |    1535 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -591.2 |    654 | _556413_/D
+    1948* |       0 |    1535 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -591.2 |    654 | _556413_/D
+    1949* |       0 |    1535 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -591.2 |    654 | _556413_/D
+    1950* |       0 |    1535 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -591.2 |    654 | _556413_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _421782_/Y
+    1952* |       0 |    1537 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -577.9 |    654 | _556413_/D
+    1953* |       0 |    1537 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -577.9 |    654 | _556413_/D
+    1954* |       0 |    1537 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -577.9 |    654 | _556413_/D
+    1955* |       0 |    1537 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -577.9 |    654 | _556413_/D
+    1956* |       0 |    1537 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -577.9 |    654 | _556413_/D
+    1957* |       0 |    1537 |        0 |      0 |   100 |    +0.0% |  -10.021 |     -577.9 |    654 | _556413_/D
+    1960* |       0 |    1538 |        0 |      0 |   101 |    +0.0% |  -10.021 |     -544.1 |    654 | _556413_/D
+    1960* |       0 |    1538 |        0 |      0 |   101 |    +0.0% |  -10.021 |     -544.1 |    654 | _556413_/D
+    1961* |       0 |    1538 |        0 |      0 |   101 |    +0.0% |  -10.021 |     -544.1 |    654 | _556413_/D
+    1962* |       0 |    1538 |        0 |      0 |   101 |    +0.0% |  -10.021 |     -544.1 |    654 | _556413_/D
+    1963* |       0 |    1538 |        0 |      0 |   101 |    +0.0% |  -10.021 |     -544.1 |    654 | _556413_/D
+    1964* |       0 |    1538 |        0 |      0 |   101 |    +0.0% |  -10.021 |     -544.1 |    654 | _556413_/D
+    1966* |       0 |    1539 |        0 |      0 |   101 |    +0.0% |  -10.021 |     -532.9 |    654 | _556413_/D
+    1967* |       0 |    1539 |        0 |      0 |   101 |    +0.0% |  -10.021 |     -532.9 |    654 | _556413_/D
+    1968* |       0 |    1539 |        0 |      0 |   101 |    +0.0% |  -10.021 |     -532.9 |    654 | _556413_/D
+    1969* |       0 |    1539 |        0 |      0 |   101 |    +0.0% |  -10.021 |     -532.9 |    654 | _556413_/D
+    1970* |       0 |    1539 |        0 |      0 |   101 |    +0.0% |  -10.021 |     -532.9 |    654 | _556413_/D
+    1970* |       0 |    1539 |        0 |      0 |   101 |    +0.0% |  -10.021 |     -532.9 |    654 | _556413_/D
+    1972* |       0 |    1540 |        0 |      0 |   101 |    +0.0% |  -10.021 |     -525.9 |    654 | _556413_/D
+    1973* |       0 |    1540 |        0 |      0 |   101 |    +0.0% |  -10.021 |     -525.9 |    654 | _556413_/D
+    1974* |       0 |    1540 |        0 |      0 |   101 |    +0.0% |  -10.021 |     -525.9 |    654 | _556413_/D
+    1975* |       0 |    1540 |        0 |      0 |   101 |    +0.0% |  -10.021 |     -525.9 |    654 | _556413_/D
+    1978* |       0 |    1542 |        0 |      0 |   101 |    +0.0% |  -10.021 |     -517.3 |    654 | _556413_/D
+    1979* |       0 |    1542 |        0 |      0 |   101 |    +0.0% |  -10.021 |     -517.3 |    654 | _556413_/D
+    1980* |       0 |    1542 |        0 |      0 |   101 |    +0.0% |  -10.021 |     -517.3 |    654 | _556413_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _292115_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _292115_/Y
+    1982* |       0 |    1544 |        0 |      0 |   101 |    +0.0% |  -10.021 |     -508.8 |    654 | _556413_/D
+    1984* |       0 |    1545 |        0 |      0 |   101 |    +0.0% |  -10.021 |     -501.0 |    654 | _556413_/D
+    1987* |       0 |    1547 |        0 |      0 |   101 |    +0.0% |  -10.021 |     -483.6 |    654 | _556413_/D
+    1988* |       0 |    1547 |        0 |      0 |   101 |    +0.0% |  -10.021 |     -483.6 |    654 | _556413_/D
+    1989* |       0 |    1547 |        0 |      0 |   101 |    +0.0% |  -10.021 |     -483.6 |    654 | _556413_/D
+    1990* |       0 |    1547 |        0 |      0 |   101 |    +0.0% |  -10.021 |     -483.6 |    654 | _556413_/D
+    1990* |       0 |    1547 |        0 |      0 |   101 |    +0.0% |  -10.021 |     -483.6 |    654 | _556413_/D
+    1991* |       0 |    1547 |        0 |      0 |   101 |    +0.0% |  -10.021 |     -483.6 |    654 | _556413_/D
+    1992* |       0 |    1547 |        0 |      0 |   101 |    +0.0% |  -10.021 |     -483.6 |    654 | _556413_/D
+    1993* |       0 |    1547 |        0 |      0 |   101 |    +0.0% |  -10.021 |     -483.6 |    654 | _556413_/D
+    1994* |       0 |    1547 |        0 |      0 |   101 |    +0.0% |  -10.021 |     -483.6 |    654 | _556413_/D
+    1995* |       0 |    1547 |        0 |      0 |   101 |    +0.0% |  -10.021 |     -483.6 |    654 | _556413_/D
+    1996* |       0 |    1547 |        0 |      0 |   101 |    +0.0% |  -10.021 |     -483.6 |    654 | _556413_/D
+    1997* |       0 |    1547 |        0 |      0 |   101 |    +0.0% |  -10.021 |     -483.6 |    654 | _556413_/D
+    1998* |       0 |    1547 |        0 |      0 |   101 |    +0.0% |  -10.021 |     -483.6 |    654 | _556413_/D
+    1999* |       0 |    1547 |        0 |      0 |   101 |    +0.0% |  -10.021 |     -483.6 |    654 | _556413_/D
+    2000* |       0 |    1547 |        0 |      0 |   101 |    +0.0% |  -10.021 |     -483.6 |    654 | _556413_/D
+    2000* |       0 |    1547 |        0 |      0 |   101 |    +0.0% |  -10.021 |     -483.6 |    654 | _556413_/D
+    2002* |       0 |    1548 |        0 |      0 |   101 |    +0.0% |  -10.021 |     -477.0 |    654 | _556413_/D
+    2003* |       0 |    1548 |        0 |      0 |   101 |    +0.0% |  -10.021 |     -477.0 |    654 | _556413_/D
+    2005* |       0 |    1549 |        0 |      0 |   101 |    +0.0% |  -10.021 |     -474.1 |    654 | _556413_/D
+    2006* |       0 |    1549 |        0 |      0 |   101 |    +0.0% |  -10.021 |     -474.1 |    654 | _556413_/D
+    2007* |       0 |    1549 |        0 |      0 |   101 |    +0.0% |  -10.021 |     -474.1 |    654 | _556413_/D
+    2008* |       0 |    1549 |        0 |      0 |   101 |    +0.0% |  -10.021 |     -474.1 |    654 | _556413_/D
+    2010* |       0 |    1550 |        0 |      0 |   101 |    +0.0% |  -10.021 |     -467.0 |    654 | _556413_/D
+    2011* |       0 |    1551 |        0 |      0 |   101 |    +0.0% |  -10.021 |     -465.1 |    654 | _556413_/D
+    2013* |       0 |    1552 |        0 |      0 |   101 |    +0.0% |  -10.021 |     -459.6 |    654 | _556413_/D
+    2016* |       0 |    1554 |        0 |      0 |   101 |    +0.0% |  -10.021 |     -450.5 |    654 | _556413_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _332363_/Y
+    2019* |       0 |    1555 |        0 |      0 |   102 |    +0.0% |  -10.021 |     -447.7 |    654 | _556413_/D
+    2020* |       0 |    1555 |        0 |      0 |   102 |    +0.0% |  -10.021 |     -447.7 |    654 | _556413_/D
+    2020* |       0 |    1555 |        0 |      0 |   102 |    +0.0% |  -10.021 |     -447.7 |    654 | _556413_/D
+    2021* |       0 |    1555 |        0 |      0 |   102 |    +0.0% |  -10.021 |     -447.7 |    654 | _556413_/D
+    2022* |       0 |    1555 |        0 |      0 |   102 |    +0.0% |  -10.021 |     -447.7 |    654 | _556413_/D
+    2023* |       0 |    1555 |        0 |      0 |   102 |    +0.0% |  -10.021 |     -447.7 |    654 | _556413_/D
+    2024* |       0 |    1555 |        0 |      0 |   102 |    +0.0% |  -10.021 |     -447.7 |    654 | _556413_/D
+    2025* |       0 |    1555 |        0 |      0 |   102 |    +0.0% |  -10.021 |     -447.7 |    654 | _556413_/D
+    2026* |       0 |    1555 |        0 |      0 |   102 |    +0.0% |  -10.021 |     -447.7 |    654 | _556413_/D
+    2027* |       0 |    1555 |        0 |      0 |   102 |    +0.0% |  -10.021 |     -447.7 |    654 | _556413_/D
+    2028* |       0 |    1555 |        0 |      0 |   102 |    +0.0% |  -10.021 |     -447.7 |    654 | _556413_/D
+    2029* |       0 |    1555 |        0 |      0 |   102 |    +0.0% |  -10.021 |     -447.7 |    654 | _556413_/D
+    2030* |       0 |    1555 |        0 |      0 |   102 |    +0.0% |  -10.021 |     -447.7 |    654 | _556413_/D
+    2030* |       0 |    1555 |        0 |      0 |   102 |    +0.0% |  -10.021 |     -447.7 |    654 | _556413_/D
+    2031* |       0 |    1555 |        0 |      0 |   102 |    +0.0% |  -10.021 |     -447.7 |    654 | _556413_/D
+    2032* |       0 |    1555 |        0 |      0 |   102 |    +0.0% |  -10.021 |     -447.7 |    654 | _556413_/D
+    2033* |       0 |    1555 |        0 |      0 |   102 |    +0.0% |  -10.021 |     -447.7 |    654 | _556413_/D
+    2034* |       0 |    1555 |        0 |      0 |   102 |    +0.0% |  -10.021 |     -447.7 |    654 | _556413_/D
+    2035* |       0 |    1555 |        0 |      0 |   102 |    +0.0% |  -10.021 |     -447.7 |    654 | _556413_/D
+    2038* |       0 |    1557 |        0 |      0 |   102 |    +0.0% |  -10.021 |     -438.4 |    654 | _556413_/D
+    2040* |       0 |    1558 |        0 |      0 |   102 |    +0.0% |  -10.021 |     -432.2 |    654 | _556413_/D
+    2040* |       0 |    1558 |        0 |      0 |   102 |    +0.0% |  -10.021 |     -432.2 |    654 | _556413_/D
+    2041* |       0 |    1558 |        0 |      0 |   102 |    +0.0% |  -10.021 |     -432.2 |    654 | _556413_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _292958_/Y
+    2043* |       0 |    1559 |        0 |      0 |   102 |    +0.0% |  -10.021 |     -425.6 |    654 | _556413_/D
+    2044* |       0 |    1559 |        0 |      0 |   102 |    +0.0% |  -10.021 |     -425.6 |    654 | _556413_/D
+    2045* |       0 |    1559 |        0 |      0 |   102 |    +0.0% |  -10.021 |     -425.6 |    654 | _556413_/D
+    2046* |       0 |    1559 |        0 |      0 |   102 |    +0.0% |  -10.021 |     -425.6 |    654 | _556413_/D
+    2047* |       0 |    1559 |        0 |      0 |   102 |    +0.0% |  -10.021 |     -425.6 |    654 | _556413_/D
+    2048* |       0 |    1559 |        0 |      0 |   102 |    +0.0% |  -10.021 |     -425.6 |    654 | _556413_/D
+    2049* |       0 |    1559 |        0 |      0 |   102 |    +0.0% |  -10.021 |     -425.6 |    654 | _556413_/D
+    2050* |       0 |    1559 |        0 |      0 |   102 |    +0.0% |  -10.021 |     -425.6 |    654 | _556413_/D
+    2052* |       0 |    1560 |        0 |      0 |   103 |    +0.0% |  -10.021 |     -415.7 |    654 | _556413_/D
+    2054* |       0 |    1561 |        0 |      0 |   103 |    +0.0% |  -10.021 |     -411.6 |    654 | _556413_/D
+    2056* |       0 |    1562 |        0 |      0 |   103 |    +0.0% |  -10.021 |     -410.1 |    654 | _556413_/D
+    2057* |       0 |    1562 |        0 |      0 |   103 |    +0.0% |  -10.021 |     -410.1 |    654 | _556413_/D
+    2058* |       0 |    1562 |        0 |      0 |   103 |    +0.0% |  -10.021 |     -410.1 |    654 | _556413_/D
+    2059* |       0 |    1562 |        0 |      0 |   103 |    +0.0% |  -10.021 |     -410.1 |    654 | _556413_/D
+    2060* |       0 |    1562 |        0 |      0 |   103 |    +0.0% |  -10.021 |     -410.1 |    654 | _556413_/D
+    2060* |       0 |    1562 |        0 |      0 |   103 |    +0.0% |  -10.021 |     -410.1 |    654 | _556413_/D
+    2063* |       0 |    1564 |        0 |      0 |   103 |    +0.0% |  -10.021 |     -406.8 |    654 | _556413_/D
+    2064* |       0 |    1564 |        0 |      0 |   103 |    +0.0% |  -10.021 |     -406.8 |    654 | _556413_/D
+    2065* |       0 |    1564 |        0 |      0 |   103 |    +0.0% |  -10.021 |     -406.8 |    654 | _556413_/D
+    2068* |       0 |    1566 |        0 |      0 |   103 |    +0.0% |  -10.021 |     -376.1 |    654 | _556413_/D
+    2070* |       0 |    1567 |        0 |      0 |   103 |    +0.0% |  -10.021 |     -373.0 |    654 | _556413_/D
+    2070* |       0 |    1567 |        0 |      0 |   103 |    +0.0% |  -10.021 |     -373.0 |    654 | _556413_/D
+    2072* |       0 |    1568 |        0 |      0 |   103 |    +0.0% |  -10.021 |     -365.6 |    654 | _556413_/D
+    2073* |       0 |    1568 |        0 |      0 |   103 |    +0.0% |  -10.021 |     -365.6 |    654 | _556413_/D
+    2074* |       0 |    1568 |        0 |      0 |   103 |    +0.0% |  -10.021 |     -365.6 |    654 | _556413_/D
+    2075* |       0 |    1568 |        0 |      0 |   103 |    +0.0% |  -10.021 |     -365.6 |    654 | _556413_/D
+    2076* |       0 |    1568 |        0 |      0 |   103 |    +0.0% |  -10.021 |     -365.6 |    654 | _556413_/D
+    2077* |       0 |    1568 |        0 |      0 |   103 |    +0.0% |  -10.021 |     -365.6 |    654 | _556413_/D
+    2078* |       0 |    1568 |        0 |      0 |   103 |    +0.0% |  -10.021 |     -365.6 |    654 | _556413_/D
+    2079* |       0 |    1568 |        0 |      0 |   103 |    +0.0% |  -10.021 |     -365.6 |    654 | _556413_/D
+    2080* |       0 |    1568 |        0 |      0 |   103 |    +0.0% |  -10.021 |     -365.6 |    654 | _556413_/D
+    2080* |       0 |    1568 |        0 |      0 |   103 |    +0.0% |  -10.021 |     -365.6 |    654 | _556413_/D
+    2081* |       0 |    1568 |        0 |      0 |   103 |    +0.0% |  -10.021 |     -365.6 |    654 | _556413_/D
+    2084* |       0 |    1570 |        0 |      0 |   103 |    +0.0% |  -10.021 |     -356.8 |    654 | _556413_/D
+    2085* |       0 |    1570 |        0 |      0 |   103 |    +0.0% |  -10.021 |     -356.8 |    654 | _556413_/D
+    2087* |       0 |    1571 |        0 |      0 |   103 |    +0.0% |  -10.021 |     -350.0 |    654 | _556413_/D
+    2089* |       0 |    1572 |        0 |      0 |   103 |    +0.0% |  -10.021 |     -337.1 |    654 | _556413_/D
+    2090* |       0 |    1572 |        0 |      0 |   103 |    +0.0% |  -10.021 |     -337.1 |    654 | _556413_/D
+    2090* |       0 |    1572 |        0 |      0 |   103 |    +0.0% |  -10.021 |     -337.1 |    654 | _556413_/D
+    2091* |       0 |    1572 |        0 |      0 |   103 |    +0.0% |  -10.021 |     -337.1 |    654 | _556413_/D
+    2092* |       0 |    1572 |        0 |      0 |   103 |    +0.0% |  -10.021 |     -337.1 |    654 | _556413_/D
+    2093* |       0 |    1572 |        0 |      0 |   103 |    +0.0% |  -10.021 |     -337.1 |    654 | _556413_/D
+    2094* |       0 |    1572 |        0 |      0 |   103 |    +0.0% |  -10.021 |     -337.1 |    654 | _556413_/D
+    2095* |       0 |    1572 |        0 |      0 |   103 |    +0.0% |  -10.021 |     -337.1 |    654 | _556413_/D
+    2096* |       0 |    1572 |        0 |      0 |   103 |    +0.0% |  -10.021 |     -337.1 |    654 | _556413_/D
+    2097* |       0 |    1572 |        0 |      0 |   103 |    +0.0% |  -10.021 |     -337.1 |    654 | _556413_/D
+    2098* |       0 |    1572 |        0 |      0 |   103 |    +0.0% |  -10.021 |     -337.1 |    654 | _556413_/D
+    2100* |       0 |    1573 |        0 |      0 |   103 |    +0.0% |  -10.021 |     -330.0 |    654 | _556413_/D
+    2101* |       0 |    1574 |        0 |      0 |   103 |    +0.0% |  -10.021 |     -327.8 |    654 | _556413_/D
+    2102* |       0 |    1574 |        0 |      0 |   103 |    +0.0% |  -10.021 |     -327.8 |    654 | _556413_/D
+    2104* |       0 |    1575 |        0 |      0 |   103 |    +0.0% |  -10.021 |     -322.9 |    654 | _556413_/D
+    2105* |       0 |    1575 |        0 |      0 |   103 |    +0.0% |  -10.021 |     -322.9 |    654 | _556413_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _405503_/Y
+    2108* |       0 |    1576 |        0 |      0 |   104 |    +0.0% |  -10.021 |     -320.6 |    654 | _556413_/D
+    2109* |       0 |    1576 |        0 |      0 |   104 |    +0.0% |  -10.021 |     -320.6 |    654 | _556413_/D
+    2110* |       0 |    1576 |        0 |      0 |   104 |    +0.0% |  -10.021 |     -320.6 |    654 | _556413_/D
+    2111* |       0 |    1577 |        0 |      0 |   104 |    +0.0% |  -10.021 |     -317.7 |    654 | _556413_/D
+    2112* |       0 |    1577 |        0 |      0 |   104 |    +0.0% |  -10.021 |     -317.7 |    654 | _556413_/D
+    2113* |       0 |    1577 |        0 |      0 |   104 |    +0.0% |  -10.021 |     -317.7 |    654 | _556413_/D
+    2116* |       0 |    1579 |        0 |      0 |   104 |    +0.0% |  -10.021 |     -308.3 |    654 | _556413_/D
+    2117* |       0 |    1579 |        0 |      0 |   104 |    +0.0% |  -10.021 |     -308.3 |    654 | _556413_/D
+    2118* |       0 |    1579 |        0 |      0 |   104 |    +0.0% |  -10.021 |     -308.3 |    654 | _556413_/D
+    2120* |       0 |    1580 |        0 |      0 |   104 |    +0.0% |  -10.021 |     -303.2 |    654 | _556413_/D
+    2120* |       0 |    1580 |        0 |      0 |   104 |    +0.0% |  -10.021 |     -303.2 |    654 | _556413_/D
+    2121* |       0 |    1580 |        0 |      0 |   104 |    +0.0% |  -10.021 |     -303.2 |    654 | _556413_/D
+    2123* |       0 |    1581 |        0 |      0 |   104 |    +0.0% |  -10.021 |     -297.7 |    654 | _556413_/D
+    2124* |       0 |    1581 |        0 |      0 |   104 |    +0.0% |  -10.021 |     -297.7 |    654 | _556413_/D
+    2126* |       0 |    1582 |        0 |      0 |   104 |    +0.0% |  -10.021 |     -294.5 |    654 | _556413_/D
+    2129* |       0 |    1584 |        0 |      0 |   104 |    +0.0% |  -10.021 |     -286.0 |    654 | _556413_/D
+    2130* |       0 |    1584 |        0 |      0 |   104 |    +0.0% |  -10.021 |     -286.0 |    654 | _556413_/D
+    2130* |       0 |    1584 |        0 |      0 |   104 |    +0.0% |  -10.021 |     -286.0 |    654 | _556413_/D
+    2131* |       0 |    1584 |        0 |      0 |   104 |    +0.0% |  -10.021 |     -286.0 |    654 | _556413_/D
+    2132* |       0 |    1584 |        0 |      0 |   104 |    +0.0% |  -10.021 |     -286.0 |    654 | _556413_/D
+    2133* |       0 |    1584 |        0 |      0 |   104 |    +0.0% |  -10.021 |     -286.0 |    654 | _556413_/D
+    2134* |       0 |    1584 |        0 |      0 |   104 |    +0.0% |  -10.021 |     -286.0 |    654 | _556413_/D
+    2136* |       0 |    1585 |        0 |      0 |   104 |    +0.0% |  -10.021 |     -284.1 |    654 | _556413_/D
+    2140* |       0 |    1588 |        0 |      0 |   104 |    +0.0% |  -10.021 |     -271.8 |    654 | _556413_/D
+    2140* |       0 |    1588 |        0 |      0 |   104 |    +0.0% |  -10.021 |     -271.8 |    654 | _556413_/D
+    2141* |       0 |    1588 |        0 |      0 |   104 |    +0.0% |  -10.021 |     -271.8 |    654 | _556413_/D
+    2142* |       0 |    1588 |        0 |      0 |   104 |    +0.0% |  -10.021 |     -271.8 |    654 | _556413_/D
+    2144* |       0 |    1589 |        0 |      0 |   104 |    +0.0% |  -10.021 |     -265.5 |    654 | _556413_/D
+    2145* |       0 |    1589 |        0 |      0 |   104 |    +0.0% |  -10.021 |     -265.5 |    654 | _556413_/D
+    2146* |       0 |    1589 |        0 |      0 |   104 |    +0.0% |  -10.021 |     -265.5 |    654 | _556413_/D
+    2147* |       0 |    1589 |        0 |      0 |   104 |    +0.0% |  -10.021 |     -265.5 |    654 | _556413_/D
+    2149* |       0 |    1590 |        0 |      0 |   104 |    +0.0% |  -10.021 |     -259.1 |    654 | _556413_/D
+    2150* |       0 |    1590 |        0 |      0 |   104 |    +0.0% |  -10.021 |     -259.1 |    654 | _556413_/D
+    2150* |       0 |    1590 |        0 |      0 |   104 |    +0.0% |  -10.021 |     -259.1 |    654 | _556413_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _319752_/Y
+    2153* |       0 |    1591 |        0 |      0 |   105 |    +0.0% |  -10.021 |     -249.6 |    654 | _556413_/D
+    2154* |       0 |    1591 |        0 |      0 |   105 |    +0.0% |  -10.021 |     -249.6 |    654 | _556413_/D
+    2155* |       0 |    1591 |        0 |      0 |   105 |    +0.0% |  -10.021 |     -249.6 |    654 | _556413_/D
+    2156* |       0 |    1591 |        0 |      0 |   105 |    +0.0% |  -10.021 |     -249.6 |    654 | _556413_/D
+    2157* |       0 |    1591 |        0 |      0 |   105 |    +0.0% |  -10.021 |     -249.6 |    654 | _556413_/D
+    2158* |       0 |    1591 |        0 |      0 |   105 |    +0.0% |  -10.021 |     -249.6 |    654 | _556413_/D
+    2160* |       0 |    1592 |        0 |      0 |   105 |    +0.0% |  -10.021 |     -244.3 |    654 | _556413_/D
+    2160* |       0 |    1592 |        0 |      0 |   105 |    +0.0% |  -10.021 |     -244.3 |    654 | _556413_/D
+    2161* |       0 |    1592 |        0 |      0 |   105 |    +0.0% |  -10.021 |     -244.3 |    654 | _556413_/D
+    2162* |       0 |    1592 |        0 |      0 |   105 |    +0.0% |  -10.021 |     -244.3 |    654 | _556413_/D
+    2165* |       0 |    1594 |        0 |      0 |   105 |    +0.0% |  -10.021 |     -237.5 |    654 | _556413_/D
+    2167* |       0 |    1595 |        0 |      0 |   105 |    +0.0% |  -10.021 |     -236.4 |    654 | _556413_/D
+    2168* |       0 |    1595 |        0 |      0 |   105 |    +0.0% |  -10.021 |     -236.4 |    654 | _556413_/D
+    2170* |       0 |    1596 |        0 |      0 |   105 |    +0.0% |  -10.021 |     -222.4 |    654 | _556413_/D
+    2170* |       0 |    1596 |        0 |      0 |   105 |    +0.0% |  -10.021 |     -222.4 |    654 | _556413_/D
+    2171* |       0 |    1596 |        0 |      0 |   105 |    +0.0% |  -10.021 |     -222.4 |    654 | _556413_/D
+    2173* |       0 |    1596 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -212.5 |    654 | _556413_/D
+    2174* |       0 |    1596 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -212.5 |    654 | _556413_/D
+    2177* |       0 |    1598 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -202.5 |    654 | _556413_/D
+    2178* |       0 |    1598 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -202.5 |    654 | _556413_/D
+    2179* |       0 |    1598 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -202.5 |    654 | _556413_/D
+    2180* |       0 |    1598 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -202.5 |    654 | _556413_/D
+    2180* |       0 |    1598 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -202.5 |    654 | _556413_/D
+    2181* |       0 |    1598 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -202.5 |    654 | _556413_/D
+    2182* |       0 |    1598 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -202.5 |    654 | _556413_/D
+    2183* |       0 |    1598 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -202.5 |    654 | _556413_/D
+    2184* |       0 |    1598 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -202.5 |    654 | _556413_/D
+    2185* |       0 |    1598 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -202.5 |    654 | _556413_/D
+    2186* |       0 |    1598 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -202.5 |    654 | _556413_/D
+    2188* |       0 |    1599 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -193.8 |    654 | _556413_/D
+    2189* |       0 |    1599 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -193.8 |    654 | _556413_/D
+    2190* |       0 |    1599 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -193.8 |    654 | _556413_/D
+    2190* |       0 |    1599 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -193.8 |    654 | _556413_/D
+    2192* |       0 |    1600 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -189.5 |    654 | _556413_/D
+    2193* |       0 |    1600 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -189.5 |    654 | _556413_/D
+    2194* |       0 |    1600 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -189.5 |    654 | _556413_/D
+    2195* |       0 |    1600 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -189.5 |    654 | _556413_/D
+    2198* |       0 |    1602 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -182.2 |    654 | _556413_/D
+    2199* |       0 |    1602 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -182.2 |    654 | _556413_/D
+    2200* |       0 |    1602 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -182.2 |    654 | _556413_/D
+    2201* |       0 |    1603 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -179.4 |    654 | _556413_/D
+    2204* |       0 |    1605 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -175.9 |    654 | _556413_/D
+    2205* |       0 |    1605 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -175.9 |    654 | _556413_/D
+    2206* |       0 |    1605 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -175.9 |    654 | _556413_/D
+    2207* |       0 |    1605 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -175.9 |    654 | _556413_/D
+    2208* |       0 |    1605 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -175.9 |    654 | _556413_/D
+    2209* |       0 |    1605 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -175.9 |    654 | _556413_/D
+    2210* |       0 |    1605 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -175.9 |    654 | _556413_/D
+    2210* |       0 |    1605 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -175.9 |    654 | _556413_/D
+    2211* |       0 |    1605 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -175.9 |    654 | _556413_/D
+    2212* |       0 |    1605 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -175.9 |    654 | _556413_/D
+    2215* |       0 |    1607 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -160.3 |    654 | _556413_/D
+    2216* |       0 |    1607 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -160.3 |    654 | _556413_/D
+    2218* |       0 |    1608 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -159.3 |    654 | _556413_/D
+    2219* |       0 |    1608 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -159.3 |    654 | _556413_/D
+    2220* |       0 |    1608 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -159.3 |    654 | _556413_/D
+    2220* |       0 |    1608 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -159.3 |    654 | _556413_/D
+    2221* |       0 |    1608 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -159.3 |    654 | _556413_/D
+    2223* |       0 |    1609 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -152.6 |    654 | _556413_/D
+    2224* |       0 |    1609 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -152.6 |    654 | _556413_/D
+    2225* |       0 |    1609 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -152.6 |    654 | _556413_/D
+    2226* |       0 |    1609 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -152.6 |    654 | _556413_/D
+    2227* |       0 |    1609 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -152.6 |    654 | _556413_/D
+    2228* |       0 |    1609 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -152.6 |    654 | _556413_/D
+    2229* |       0 |    1609 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -152.6 |    654 | _556413_/D
+    2230* |       0 |    1609 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -152.6 |    654 | _556413_/D
+    2231* |       0 |    1610 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -143.9 |    654 | _556413_/D
+    2232* |       0 |    1610 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -143.9 |    654 | _556413_/D
+    2233* |       0 |    1610 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -143.9 |    654 | _556413_/D
+    2236* |       0 |    1612 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -135.7 |    654 | _556413_/D
+    2237* |       0 |    1612 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -135.7 |    654 | _556413_/D
+    2238* |       0 |    1612 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -135.7 |    654 | _556413_/D
+    2239* |       0 |    1612 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -135.7 |    654 | _556413_/D
+    2240* |       0 |    1612 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -135.7 |    654 | _556413_/D
+    2240* |       0 |    1612 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -135.7 |    654 | _556413_/D
+    2241* |       0 |    1612 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -135.7 |    654 | _556413_/D
+    2242* |       0 |    1612 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -135.7 |    654 | _556413_/D
+    2245* |       0 |    1614 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -116.6 |    654 | _556413_/D
+    2246* |       0 |    1614 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -116.6 |    654 | _556413_/D
+    2248* |       0 |    1615 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -107.1 |    654 | _556413_/D
+    2249* |       0 |    1615 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -107.1 |    654 | _556413_/D
+    2250* |       0 |    1615 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -107.1 |    654 | _556413_/D
+    2250* |       0 |    1615 |        0 |      0 |   106 |    +0.0% |  -10.021 |     -107.1 |    654 | _556413_/D
+    2252* |       0 |    1616 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -95.3 |    654 | _556413_/D
+    2253* |       0 |    1616 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -95.3 |    654 | _556413_/D
+    2254* |       0 |    1616 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -95.3 |    654 | _556413_/D
+    2255* |       0 |    1616 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -95.3 |    654 | _556413_/D
+    2256* |       0 |    1616 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -95.3 |    654 | _556413_/D
+    2257* |       0 |    1616 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -95.3 |    654 | _556413_/D
+    2259* |       0 |    1617 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -89.7 |    654 | _556413_/D
+    2260* |       0 |    1617 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -89.7 |    654 | _556413_/D
+    2260* |       0 |    1617 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -89.7 |    654 | _556413_/D
+    2261* |       0 |    1617 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -89.7 |    654 | _556413_/D
+    2262* |       0 |    1617 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -89.7 |    654 | _556413_/D
+    2263* |       0 |    1617 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -89.7 |    654 | _556413_/D
+    2264* |       0 |    1617 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -89.7 |    654 | _556413_/D
+    2265* |       0 |    1617 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -89.7 |    654 | _556413_/D
+    2266* |       0 |    1617 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -89.7 |    654 | _556413_/D
+    2267* |       0 |    1617 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -89.7 |    654 | _556413_/D
+    2268* |       0 |    1617 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -89.7 |    654 | _556413_/D
+    2269* |       0 |    1617 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -89.7 |    654 | _556413_/D
+    2270* |       0 |    1617 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -89.7 |    654 | _556413_/D
+    2270* |       0 |    1617 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -89.7 |    654 | _556413_/D
+    2272* |       0 |    1618 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -82.2 |    654 | _556413_/D
+    2273* |       0 |    1618 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -82.2 |    654 | _556413_/D
+    2275* |       0 |    1619 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -74.4 |    654 | _556413_/D
+    2276* |       0 |    1619 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -74.4 |    654 | _556413_/D
+    2277* |       0 |    1619 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -74.4 |    654 | _556413_/D
+    2278* |       0 |    1619 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -74.4 |    654 | _556413_/D
+    2279* |       0 |    1619 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -74.4 |    654 | _556413_/D
+    2280* |       0 |    1619 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -74.4 |    654 | _556413_/D
+    2281* |       0 |    1620 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -54.9 |    654 | _556413_/D
+    2282* |       0 |    1620 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -54.9 |    654 | _556413_/D
+    2284* |       0 |    1621 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -49.2 |    654 | _556413_/D
+    2285* |       0 |    1621 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -49.2 |    654 | _556413_/D
+    2286* |       0 |    1621 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -49.2 |    654 | _556413_/D
+    2287* |       0 |    1621 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -49.2 |    654 | _556413_/D
+    2289* |       0 |    1622 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -45.9 |    654 | _556413_/D
+    2290* |       0 |    1622 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -45.9 |    654 | _556413_/D
+    2290* |       0 |    1622 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -45.9 |    654 | _556413_/D
+    2291* |       0 |    1622 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -45.9 |    654 | _556413_/D
+    2292* |       0 |    1622 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -45.9 |    654 | _556413_/D
+    2293* |       0 |    1622 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -45.9 |    654 | _556413_/D
+    2294* |       0 |    1622 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -45.9 |    654 | _556413_/D
+    2295* |       0 |    1622 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -45.9 |    654 | _556413_/D
+    2296* |       0 |    1622 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -45.9 |    654 | _556413_/D
+    2297* |       0 |    1622 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -45.9 |    654 | _556413_/D
+    2298* |       0 |    1622 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -45.9 |    654 | _556413_/D
+    2299* |       0 |    1622 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -45.9 |    654 | _556413_/D
+    2300* |       0 |    1622 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -45.9 |    654 | _556413_/D
+    2300* |       0 |    1622 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -45.9 |    654 | _556413_/D
+    2301* |       0 |    1622 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -45.9 |    654 | _556413_/D
+    2304* |       0 |    1624 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -43.6 |    654 | _556413_/D
+    2306* |       0 |    1625 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -40.7 |    654 | _556413_/D
+    2307* |       0 |    1625 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -40.7 |    654 | _556413_/D
+    2308* |       0 |    1625 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -40.7 |    654 | _556413_/D
+    2310* |       0 |    1626 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -36.5 |    654 | _556413_/D
+    2310* |       0 |    1626 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -36.5 |    654 | _556413_/D
+    2311* |       0 |    1626 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -36.5 |    654 | _556413_/D
+    2312* |       0 |    1626 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -36.5 |    654 | _556413_/D
+    2313* |       0 |    1626 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -36.5 |    654 | _556413_/D
+    2314* |       0 |    1626 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -36.5 |    654 | _556413_/D
+    2315* |       0 |    1626 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -36.5 |    654 | _556413_/D
+    2316* |       0 |    1626 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -36.5 |    654 | _556413_/D
+    2317* |       0 |    1626 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -36.5 |    654 | _556413_/D
+    2318* |       0 |    1626 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -36.5 |    654 | _556413_/D
+    2319* |       0 |    1626 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -36.5 |    654 | _556413_/D
+    2320* |       0 |    1626 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -36.5 |    654 | _556413_/D
+    2320* |       0 |    1626 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -36.5 |    654 | _556413_/D
+    2321* |       0 |    1626 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -36.5 |    654 | _556413_/D
+    2322* |       0 |    1626 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -36.5 |    654 | _556413_/D
+    2323* |       0 |    1626 |        0 |      0 |   106 |    +0.0% |  -10.021 |      -36.5 |    654 | _556413_/D
+    2326* |       0 |    1628 |        0 |      0 |   106 |    +0.0% |   -8.486 |      -26.5 |    654 | _553749_/D
+    2327* |       0 |    1628 |        0 |      0 |   106 |    +0.0% |   -8.486 |      -26.5 |    654 | _553749_/D
+    2328* |       0 |    1628 |        0 |      0 |   106 |    +0.0% |   -8.486 |      -26.5 |    654 | _553749_/D
+    2329* |       0 |    1628 |        0 |      0 |   106 |    +0.0% |   -8.486 |      -26.5 |    654 | _553749_/D
+    2330* |       0 |    1628 |        0 |      0 |   106 |    +0.0% |   -8.486 |      -26.5 |    654 | _553749_/D
+    2330* |       0 |    1628 |        0 |      0 |   106 |    +0.0% |   -8.486 |      -26.5 |    654 | _553749_/D
+    2331* |       0 |    1628 |        0 |      0 |   106 |    +0.0% |   -8.486 |      -26.5 |    654 | _553749_/D
+    2332* |       0 |    1628 |        0 |      0 |   106 |    +0.0% |   -8.486 |      -26.5 |    654 | _553749_/D
+    2333* |       0 |    1628 |        0 |      0 |   106 |    +0.0% |   -8.486 |      -26.5 |    654 | _553749_/D
+    2334* |       0 |    1628 |        0 |      0 |   106 |    +0.0% |   -8.486 |      -26.5 |    654 | _553749_/D
+    2335* |       0 |    1628 |        0 |      0 |   106 |    +0.0% |   -8.486 |      -26.5 |    654 | _553749_/D
+    2336* |       0 |    1628 |        0 |      0 |   106 |    +0.0% |   -8.486 |      -26.5 |    654 | _553749_/D
+    2337* |       0 |    1628 |        0 |      0 |   106 |    +0.0% |   -8.486 |      -26.5 |    654 | _553749_/D
+    2340* |       0 |    1630 |        0 |      0 |   106 |    +0.0% |   -8.022 |      -18.0 |    654 | _552413_/D
+    2340* |       0 |    1630 |        0 |      0 |   106 |    +0.0% |   -8.022 |      -18.0 |    654 | _552413_/D
+    2342* |       0 |    1631 |        0 |      0 |   106 |    +0.0% |   -4.642 |      -10.0 |    654 | _555245_/D
+    2343* |       0 |    1631 |        0 |      0 |   106 |    +0.0% |   -4.642 |      -10.0 |    654 | _555245_/D
+    2344* |       0 |    1631 |        0 |      0 |   106 |    +0.0% |   -4.642 |      -10.0 |    654 | _555245_/D
+    2345* |       0 |    1631 |        0 |      0 |   106 |    +0.0% |   -4.642 |      -10.0 |    654 | _555245_/D
+    2346* |       0 |    1631 |        0 |      0 |   106 |    +0.0% |   -4.642 |      -10.0 |    654 | _555245_/D
+    2347* |       0 |    1631 |        0 |      0 |   106 |    +0.0% |   -4.642 |      -10.0 |    654 | _555245_/D
+    2348* |       0 |    1631 |        0 |      0 |   106 |    +0.0% |   -4.642 |      -10.0 |    654 | _555245_/D
+    2349* |       0 |    1631 |        0 |      0 |   106 |    +0.0% |   -4.642 |      -10.0 |    654 | _555245_/D
+    2350* |       0 |    1631 |        0 |      0 |   106 |    +0.0% |   -4.642 |      -10.0 |    654 | _555245_/D
+    2350* |       0 |    1631 |        0 |      0 |   106 |    +0.0% |   -4.642 |      -10.0 |    654 | _555245_/D
+    2351* |       0 |    1631 |        0 |      0 |   106 |    +0.0% |   -4.642 |      -10.0 |    654 | _555245_/D
+    2352* |       0 |    1631 |        0 |      0 |   106 |    +0.0% |   -4.642 |      -10.0 |    654 | _555245_/D
+    2353* |       0 |    1631 |        0 |      0 |   106 |    +0.0% |   -4.642 |      -10.0 |    654 | _555245_/D
+    2354* |       0 |    1631 |        0 |      0 |   106 |    +0.0% |   -4.642 |      -10.0 |    654 | _555245_/D
+    2355* |       0 |    1631 |        0 |      0 |   106 |    +0.0% |   -4.642 |      -10.0 |    654 | _555245_/D
+    2356* |       0 |    1631 |        0 |      0 |   106 |    +0.0% |   -4.642 |      -10.0 |    654 | _555245_/D
+    2357* |       0 |    1631 |        0 |      0 |   106 |    +0.0% |   -4.642 |      -10.0 |    654 | _555245_/D
+    2358* |       0 |    1631 |        0 |      0 |   106 |    +0.0% |   -4.642 |      -10.0 |    654 | _555245_/D
+    2359* |       0 |    1631 |        0 |      0 |   106 |    +0.0% |   -4.642 |      -10.0 |    654 | _555245_/D
+    2360* |       0 |    1631 |        0 |      0 |   106 |    +0.0% |   -4.642 |      -10.0 |    654 | _555245_/D
+    2360* |       0 |    1631 |        0 |      0 |   106 |    +0.0% |   -4.642 |      -10.0 |    654 | _555245_/D
+    2362* |       0 |    1632 |        0 |      0 |   106 |    +0.0% |   -2.877 |       -5.4 |    654 | _551357_/D
+    2363* |       0 |    1632 |        0 |      0 |   106 |    +0.0% |   -2.877 |       -5.4 |    654 | _551357_/D
+    2364* |       0 |    1632 |        0 |      0 |   106 |    +0.0% |   -2.877 |       -5.4 |    654 | _551357_/D
+    2365* |       0 |    1632 |        0 |      0 |   106 |    +0.0% |   -2.877 |       -5.4 |    654 | _551357_/D
+    2366* |       0 |    1632 |        0 |      0 |   106 |    +0.0% |   -2.877 |       -5.4 |    654 | _551357_/D
+    2367* |       0 |    1632 |        0 |      0 |   106 |    +0.0% |   -2.877 |       -5.4 |    654 | _551357_/D
+    2368* |       0 |    1632 |        0 |      0 |   106 |    +0.0% |   -2.877 |       -5.4 |    654 | _551357_/D
+    2369* |       0 |    1632 |        0 |      0 |   106 |    +0.0% |   -2.877 |       -5.4 |    654 | _551357_/D
+    2370* |       0 |    1632 |        0 |      0 |   106 |    +0.0% |   -2.877 |       -5.4 |    654 | _551357_/D
+    2371* |       0 |    1633 |        0 |      0 |   106 |    +0.0% |   -1.766 |       -2.5 |    654 | _556245_/D
+    2372* |       0 |    1633 |        0 |      0 |   106 |    +0.0% |   -1.766 |       -2.5 |    654 | _556245_/D
+    2373* |       0 |    1633 |        0 |      0 |   106 |    +0.0% |   -1.766 |       -2.5 |    654 | _556245_/D
+    2374* |       0 |    1633 |        0 |      0 |   106 |    +0.0% |   -1.766 |       -2.5 |    654 | _556245_/D
+    2375* |       0 |    1633 |        0 |      0 |   106 |    +0.0% |   -1.766 |       -2.5 |    654 | _556245_/D
+    2376* |       0 |    1633 |        0 |      0 |   106 |    +0.0% |   -1.766 |       -2.5 |    654 | _556245_/D
+    2377* |       0 |    1633 |        0 |      0 |   106 |    +0.0% |   -1.766 |       -2.5 |    654 | _556245_/D
+    2378* |       0 |    1633 |        0 |      0 |   106 |    +0.0% |   -1.766 |       -2.5 |    654 | _556245_/D
+    2380* |       0 |    1634 |        0 |      0 |   106 |    +0.0% |   -0.628 |       -0.7 |    654 | _554189_/D
+    2380* |       0 |    1634 |        0 |      0 |   106 |    +0.0% |   -0.628 |       -0.7 |    654 | _554189_/D
+    2381* |       0 |    1634 |        0 |      0 |   106 |    +0.0% |   -0.628 |       -0.7 |    654 | _554189_/D
+    2382* |       0 |    1634 |        0 |      0 |   106 |    +0.0% |   -0.628 |       -0.7 |    654 | _554189_/D
+    2383* |       0 |    1634 |        0 |      0 |   106 |    +0.0% |   -0.628 |       -0.7 |    654 | _554189_/D
+    2384* |       0 |    1634 |        0 |      0 |   106 |    +0.0% |   -0.628 |       -0.7 |    654 | _554189_/D
+    2385* |       0 |    1634 |        0 |      0 |   106 |    +0.0% |   -0.628 |       -0.7 |    654 | _554189_/D
+    2386* |       0 |    1634 |        0 |      0 |   106 |    +0.0% |   -0.628 |       -0.7 |    654 | _554189_/D
+    2387* |       0 |    1634 |        0 |      0 |   106 |    +0.0% |   -0.628 |       -0.7 |    654 | _554189_/D
+    2388* |       0 |    1634 |        0 |      0 |   106 |    +0.0% |   -0.628 |       -0.7 |    654 | _554189_/D
+    2390* |       0 |    1635 |        0 |      0 |   106 |    +0.0% |   -0.088 |       -0.1 |    654 | _553469_/D
+    2390* |       0 |    1635 |        0 |      0 |   106 |    +0.0% |   -0.088 |       -0.1 |    654 | _553469_/D
+    2391* |       0 |    1635 |        0 |      0 |   106 |    +0.0% |   -0.088 |       -0.1 |    654 | _553469_/D
+    2392* |       0 |    1635 |        0 |      0 |   106 |    +0.0% |   -0.088 |       -0.1 |    654 | _553469_/D
+    2393* |       0 |    1635 |        0 |      0 |   106 |    +0.0% |   -0.088 |       -0.1 |    654 | _553469_/D
+    2394* |       0 |    1635 |        0 |      0 |   106 |    +0.0% |   -0.088 |       -0.1 |    654 | _553469_/D
+    2396* |       0 |    1636 |        0 |      0 |   106 |    +0.0% |    0.035 |        0.0 |    654 | _550749_/D
+    2396* |       0 |    1636 |        0 |      0 |   106 |    +0.0% |    0.035 |        0.0 |    654 | _550749_/D
+    final |       0 |    1636 |        0 |      0 |   106 |    +0.0% |    0.035 |        0.0 |      0 | _550749_/D
+------------------------------------------------------------------------------------------------------------------------------
+[INFO RSZ-0051] Resized 1636 instances: 17 up, 0 up match, 0 down, 1619 VT
+[INFO RSZ-0043] Swapped pins on 106 instances.
+[INFO RSZ-0505] Runtime: 94.98s
+
+=======================================================
+16x16 TPU v4 STA REPORT AT 1.0 GHz
+=======================================================
+
+[WARNING STA-0168] unknown field nets.
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: _563771_ (removal check against rising-edge clock clk)
+Path Group: asynchronous
+Path Type: min
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.000    0.000    0.000   clock clk (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                          150.000  150.000 ^ input external delay
+     1    0.407    0.000    0.000  150.000 ^ rst_n (in)
+                   0.000    0.000  150.000 ^ input797/A (HB3xp67_ASAP7_75t_R)
+     1    0.469   15.884   34.011  184.011 ^ input797/Y (HB3xp67_ASAP7_75t_R)
+                  15.884    0.000  184.011 ^ gain16750/A (BUFx3_ASAP7_75t_R)
+     2    3.527   14.770   22.370  206.380 ^ gain16750/Y (BUFx3_ASAP7_75t_R)
+                  14.770    0.000  206.380 ^ gain16748/A (BUFx24_ASAP7_75t_R)
+     9   15.872   15.975   27.181  233.562 ^ gain16748/Y (BUFx24_ASAP7_75t_R)
+                  15.975    0.000  233.562 ^ gain16730/A (BUFx24_ASAP7_75t_R)
+     9   15.872   15.979   27.599  261.161 ^ gain16730/Y (BUFx24_ASAP7_75t_R)
+                  15.979    0.000  261.161 ^ gain16568/A (BUFx24_ASAP7_75t_R)
+    16   13.105   14.534   26.921  288.082 ^ gain16568/Y (BUFx24_ASAP7_75t_R)
+                  14.534    0.000  288.082 ^ _563771_/SETN (DFFASRHQNx1_ASAP7_75t_R)
+                                   288.082   data arrival time
+
+                   0.000    0.000    0.000   clock clk (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                            0.000    0.000   clock reconvergence pessimism
+                                     0.000 ^ _563771_/CLK (DFFASRHQNx1_ASAP7_75t_R)
+                           23.194   23.194   library removal time
+                                    23.194   data required time
+---------------------------------------------------------------------------------
+                                    23.194   data required time
+                                  -288.082   data arrival time
+---------------------------------------------------------------------------------
+                                   264.888   slack (MET)
+
+
+Startpoint: _542535_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _542535_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.000    0.000    0.000   clock clk (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                   0.000    0.000    0.000 ^ _542535_/CLK (DFFHQNx1_ASAP7_75t_R)
+     2    0.510   15.892   43.737   43.737 ^ _542535_/QN (DFFHQNx1_ASAP7_75t_R)
+                  15.892    0.000   43.737 ^ _501245_/A1 (OAI21xp33_ASAP7_75t_R)
+     1    0.485   12.686   13.854   57.591 v _501245_/Y (OAI21xp33_ASAP7_75t_R)
+                  12.686    0.000   57.591 v _542535_/D (DFFHQNx1_ASAP7_75t_R)
+                                    57.591   data arrival time
+
+                   0.000    0.000    0.000   clock clk (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                            0.000    0.000   clock reconvergence pessimism
+                                     0.000 ^ _542535_/CLK (DFFHQNx1_ASAP7_75t_R)
+                            8.021    8.021   library hold time
+                                     8.021   data required time
+---------------------------------------------------------------------------------
+                                     8.021   data required time
+                                   -57.591   data arrival time
+---------------------------------------------------------------------------------
+                                    49.570   slack (MET)
+
+
+Startpoint: rst_n (input port clocked by clk)
+Endpoint: _560007_ (recovery check against rising-edge clock clk)
+Path Group: asynchronous
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.000    0.000    0.000   clock clk (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                          150.000  150.000 ^ input external delay
+     1    0.601    0.000    0.000  150.000 ^ rst_n (in)
+                   0.000    0.000  150.000 ^ input797/A (HB3xp67_ASAP7_75t_R)
+     1    0.630   18.020   35.528  185.528 ^ input797/Y (HB3xp67_ASAP7_75t_R)
+                  18.020    0.000  185.528 ^ gain16750/A (BUFx3_ASAP7_75t_R)
+     2    4.700   18.093   24.775  210.303 ^ gain16750/Y (BUFx3_ASAP7_75t_R)
+                  18.093    0.000  210.303 ^ gain16749/A (BUFx24_ASAP7_75t_R)
+     9   21.148   18.741   29.627  239.929 ^ gain16749/Y (BUFx24_ASAP7_75t_R)
+                  18.741    0.000  239.929 ^ gain16745/A (BUFx24_ASAP7_75t_R)
+     9   21.148   18.743   29.851  269.780 ^ gain16745/Y (BUFx24_ASAP7_75t_R)
+                  18.743    0.000  269.780 ^ gain16703/A (BUFx24_ASAP7_75t_R)
+     9   21.148   18.743   29.852  299.632 ^ gain16703/Y (BUFx24_ASAP7_75t_R)
+                  18.743    0.000  299.632 ^ gain16332/A (BUFx24_ASAP7_75t_R)
+    16   17.311   16.739   28.910  328.542 ^ gain16332/Y (BUFx24_ASAP7_75t_R)
+                  16.739    0.000  328.542 ^ _560007_/SETN (DFFASRHQNx1_ASAP7_75t_L)
+                                   328.542   data arrival time
+
+                   0.000 1000.000 1000.000   clock clk (rise edge)
+                            0.000 1000.000   clock network delay (ideal)
+                            0.000 1000.000   clock reconvergence pessimism
+                                  1000.000 ^ _560007_/CLK (DFFASRHQNx1_ASAP7_75t_L)
+                            3.855 1003.855   library recovery time
+                                  1003.855   data required time
+---------------------------------------------------------------------------------
+                                  1003.855   data required time
+                                  -328.542   data arrival time
+---------------------------------------------------------------------------------
+                                   675.313   slack (MET)
+
+
+Startpoint: host_ub_rd (input port clocked by clk)
+Endpoint: _559493_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout      Cap     Slew    Delay     Time   Description
+---------------------------------------------------------------------------------
+                   0.000    0.000    0.000   clock clk (rise edge)
+                            0.000    0.000   clock network delay (ideal)
+                          150.000  150.000 v input external delay
+     1    0.600    0.000    0.000  150.000 v host_ub_rd (in)
+                   0.000    0.000  150.000 v input527/A (HB3xp67_ASAP7_75t_R)
+     2    1.609   27.289   51.763  201.763 v input527/Y (HB3xp67_ASAP7_75t_R)
+                  27.289    0.000  201.763 v gain16903/A (BUFx10_ASAP7_75t_R)
+    16    8.737   13.602   31.265  233.028 v gain16903/Y (BUFx10_ASAP7_75t_R)
+                  13.602    0.000  233.028 v _474113_/A (NAND2xp33_ASAP7_75t_R)
+     1    0.630   24.003   17.765  250.793 ^ _474113_/Y (NAND2xp33_ASAP7_75t_R)
+                  24.003    0.000  250.793 ^ gain15403/A (BUFx3_ASAP7_75t_R)
+     8    4.693   18.222   26.477  277.270 ^ gain15403/Y (BUFx3_ASAP7_75t_R)
+                  18.222    0.000  277.270 ^ _474115_/A (NAND2xp33_ASAP7_75t_R)
+     1    0.851   21.069   15.484  292.754 v _474115_/Y (NAND2xp33_ASAP7_75t_R)
+                  21.069    0.000  292.754 v gain5585/A (BUFx8_ASAP7_75t_R)
+     8    5.745   13.129   30.830  323.584 v gain5585/Y (BUFx8_ASAP7_75t_R)
+                  13.129    0.000  323.584 v gain5584/A (BUFx10_ASAP7_75t_R)
+    16    9.978   14.263   26.841  350.425 v gain5584/Y (BUFx10_ASAP7_75t_R)
+                  14.263    0.000  350.425 v gain5580/A (BUFx10_ASAP7_75t_R)
+    16    8.298   13.032   26.394  376.819 v gain5580/Y (BUFx10_ASAP7_75t_R)
+                  13.032    0.000  376.819 v gain5575/A (BUFx10_ASAP7_75t_R)
+    16    9.229   13.711   26.422  403.242 v gain5575/Y (BUFx10_ASAP7_75t_R)
+                  13.711    0.000  403.242 v _474757_/B (AO21x1_ASAP7_75t_R)
+     1    0.441    8.228   21.831  425.072 v _474757_/Y (AO21x1_ASAP7_75t_R)
+                   8.228    0.000  425.072 v _474758_/B (AOI21xp33_ASAP7_75t_R)
+     1    0.396   19.084   13.712  438.785 ^ _474758_/Y (AOI21xp33_ASAP7_75t_R)
+                  19.084    0.000  438.785 ^ _474761_/A1 (OAI21xp33_ASAP7_75t_R)
+     1    0.413   16.488   14.179  452.963 v _474761_/Y (OAI21xp33_ASAP7_75t_R)
+                  16.488    0.000  452.963 v _474768_/A2 (AOI31xp33_ASAP7_75t_R)
+     1    0.516   25.843   18.588  471.551 ^ _474768_/Y (AOI31xp33_ASAP7_75t_R)
+                  25.843    0.000  471.551 ^ _474770_/A2 (OAI211xp5_ASAP7_75t_R)
+     1    0.541   22.412   17.230  488.781 v _474770_/Y (OAI211xp5_ASAP7_75t_R)
+                  22.412    0.000  488.781 v _474771_/B (O2A1O1Ixp33_ASAP7_75t_R)
+     4    2.055   63.500   31.658  520.439 ^ _474771_/Y (O2A1O1Ixp33_ASAP7_75t_R)
+                  63.500    0.000  520.439 ^ _450855_/A (AND2x2_ASAP7_75t_R)
+     1    0.852   10.709   28.711  549.150 ^ _450855_/Y (AND2x2_ASAP7_75t_R)
+                  10.709    0.000  549.150 ^ gain1448/A (BUFx8_ASAP7_75t_R)
+    13    6.489   14.595   25.155  574.305 ^ gain1448/Y (BUFx8_ASAP7_75t_R)
+                  14.595    0.000  574.305 ^ _450857_/B (NAND2xp67_ASAP7_75t_R)
+     3    2.511   27.165   18.451  592.756 v _450857_/Y (NAND2xp67_ASAP7_75t_R)
+                  27.165    0.000  592.756 v _450858_/A2 (OAI21xp33_ASAP7_75t_R)
+     1    0.981   34.855   25.783  618.539 ^ _450858_/Y (OAI21xp33_ASAP7_75t_R)
+                  34.855    0.000  618.539 ^ _450859_/B (XOR2xp5_ASAP7_75t_R)
+     2    1.940   44.053   38.169  656.708 ^ _450859_/Y (XOR2xp5_ASAP7_75t_R)
+                  44.053    0.000  656.708 ^ _450860_/B (XOR2xp5_ASAP7_75t_R)
+     1    0.967   26.528   22.756  679.463 v _450860_/Y (XOR2xp5_ASAP7_75t_R)
+                  26.528    0.000  679.463 v _450861_/B (XNOR2xp5_ASAP7_75t_R)
+     2    2.104   35.661   34.587  714.050 v _450861_/Y (XNOR2xp5_ASAP7_75t_R)
+                  35.661    0.000  714.050 v _450863_/A (XOR2xp5_ASAP7_75t_R)
+     1    0.967   26.603   27.276  741.326 v _450863_/Y (XOR2xp5_ASAP7_75t_R)
+                  26.603    0.000  741.326 v _450864_/B (XNOR2xp5_ASAP7_75t_R)
+     2    1.538   29.256   31.395  772.721 v _450864_/Y (XNOR2xp5_ASAP7_75t_R)
+                  29.256    0.000  772.721 v _450866_/B (XNOR2xp5_ASAP7_75t_R)
+     2    1.438   27.674   31.516  804.237 v _450866_/Y (XNOR2xp5_ASAP7_75t_R)
+                  27.674    0.000  804.237 v _450904_/C (A2O1A1Ixp33_ASAP7_75t_R)
+     2    1.940   42.963   25.500  829.737 ^ _450904_/Y (A2O1A1Ixp33_ASAP7_75t_R)
+                  42.963    0.000  829.737 ^ _450944_/C (MAJx2_ASAP7_75t_R)
+     2    1.842   15.211   32.673  862.410 ^ _450944_/Y (MAJx2_ASAP7_75t_R)
+                  15.211    0.000  862.410 ^ _450979_/C (MAJIxp5_ASAP7_75t_R)
+     2    1.339   29.616   18.135  880.545 v _450979_/Y (MAJIxp5_ASAP7_75t_R)
+                  29.616    0.000  880.545 v _450983_/A2 (AOI21xp33_ASAP7_75t_R)
+     2    1.293   42.651   29.542  910.087 ^ _450983_/Y (AOI21xp33_ASAP7_75t_R)
+                  42.651    0.000  910.087 ^ _451013_/A (NOR2xp67_ASAP7_75t_R)
+     3    1.384   26.688   25.880  935.967 v _451013_/Y (NOR2xp67_ASAP7_75t_R)
+                  26.688    0.000  935.967 v _451042_/A2 (OA21x2_ASAP7_75t_R)
+     3    1.324   11.369   29.997  965.964 v _451042_/Y (OA21x2_ASAP7_75t_R)
+                  11.369    0.000  965.964 v _451072_/A2 (OAI21xp33_ASAP7_75t_R)
+     3    1.509   47.568   27.097  993.060 ^ _451072_/Y (OAI21xp33_ASAP7_75t_R)
+                  47.568    0.000  993.060 ^ _451096_/A2 (AO21x1_ASAP7_75t_R)
+     3    1.547   18.777   30.123 1023.184 ^ _451096_/Y (AO21x1_ASAP7_75t_R)
+                  18.777    0.000 1023.184 ^ _451113_/A2 (A2O1A1Ixp33_ASAP7_75t_R)
+     2    0.827   25.763   19.233 1042.416 v _451113_/Y (A2O1A1Ixp33_ASAP7_75t_R)
+                  25.763    0.000 1042.416 v _451114_/B2 (OAI22xp33_ASAP7_75t_R)
+     1    0.562   29.977   22.599 1065.015 ^ _451114_/Y (OAI22xp33_ASAP7_75t_R)
+                  29.977    0.000 1065.015 ^ _559493_/D (DFFASRHQNx1_ASAP7_75t_R)
+                                  1065.015   data arrival time
+
+                   0.000 1000.000 1000.000   clock clk (rise edge)
+                            0.000 1000.000   clock network delay (ideal)
+                            0.000 1000.000   clock reconvergence pessimism
+                                  1000.000 ^ _559493_/CLK (DFFASRHQNx1_ASAP7_75t_R)
+                          -25.331  974.669   library setup time
+                                   974.669   data required time
+---------------------------------------------------------------------------------
+                                   974.669   data required time
+                                  -1065.015   data arrival time
+---------------------------------------------------------------------------------
+                                   -90.347   slack (VIOLATED)
+
+
+worst slack max -90.35
+worst slack min 49.57
+tns max -346.25
+
+=======================================================
+REGISTER-TO-REGISTER TIMING (16x16 CORE CRITICAL PATH)
+=======================================================
+
+Startpoint: _550654_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _550749_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+   Delay     Time   Description
+-----------------------------------------------------------
+   0.000    0.000   clock clk (rise edge)
+   0.000    0.000   clock network delay (ideal)
+   0.000    0.000 ^ _550654_/CLK (DFFASRHQNx1_ASAP7_75t_R)
+  48.910   48.910 ^ _550654_/QN (DFFASRHQNx1_ASAP7_75t_R)
+  23.577   72.487 ^ gain12034/Y (BUFx3_ASAP7_75t_R)
+  24.678   97.165 ^ gain12033/Y (BUFx10_ASAP7_75t_R)
+  20.466  117.632 v _327376_/Y (NOR2xp33_ASAP7_75t_R)
+  32.935  150.567 v gain8842/Y (BUFx10_ASAP7_75t_R)
+  24.627  175.193 v _327417_/Y (XNOR2xp5_ASAP7_75t_R)
+  32.360  207.554 v _327418_/Y (XNOR2xp5_ASAP7_75t_R)
+  29.230  236.784 v _327419_/Y (XNOR2xp5_ASAP7_75t_R)
+  32.589  269.373 v _327420_/Y (XNOR2xp5_ASAP7_75t_R)
+  27.380  296.752 v _327421_/Y (XOR2xp5_ASAP7_75t_R)
+  24.928  321.680 ^ _327422_/Y (XNOR2xp5_ASAP7_75t_L)
+  31.455  353.135 ^ _327423_/Y (XOR2xp5_ASAP7_75t_R)
+  35.281  388.416 ^ _327424_/Y (XOR2xp5_ASAP7_75t_R)
+  27.403  415.819 ^ _327426_/Y (XNOR2xp5_ASAP7_75t_R)
+  37.626  453.445 ^ _327428_/Y (XOR2xp5_ASAP7_75t_R)
+  27.049  480.493 v _327511_/Y (A2O1A1O1Ixp25_ASAP7_75t_L)
+  29.724  510.218 ^ _327550_/Y (O2A1O1Ixp33_ASAP7_75t_L)
+  27.652  537.869 v _327591_/Y (O2A1O1Ixp33_ASAP7_75t_R)
+  28.337  566.206 ^ _327653_/Y (OAI21xp5_ASAP7_75t_R)
+  25.314  591.520 v _327697_/Y (A2O1A1O1Ixp25_ASAP7_75t_R)
+  30.847  622.367 v _327698_/Y (OR2x2_ASAP7_75t_R)
+  21.986  644.354 ^ _327740_/Y (A2O1A1O1Ixp25_ASAP7_75t_R)
+  25.443  669.797 ^ gain1134/Y (BUFx3_ASAP7_75t_R)
+  24.061  693.859 v _327785_/Y (A2O1A1Ixp33_ASAP7_75t_R)
+  31.466  725.325 ^ _327829_/Y (A2O1A1O1Ixp25_ASAP7_75t_L)
+  25.478  750.803 v _327852_/Y (NAND2xp33_ASAP7_75t_R)
+  31.840  782.644 ^ _327891_/Y (A2O1A1O1Ixp25_ASAP7_75t_R)
+  23.182  805.826 v _327910_/Y (OAI21xp33_ASAP7_75t_L)
+  26.412  832.237 ^ _327914_/Y (OAI31xp67_ASAP7_75t_L)
+  28.795  861.033 v _327933_/Y (MAJIxp5_ASAP7_75t_R)
+  23.850  884.883 ^ _327954_/Y (OAI21xp5_ASAP7_75t_L)
+  24.525  909.408 v _327974_/Y (MAJIxp5_ASAP7_75t_L)
+  26.455  935.863 ^ _327999_/Y (MAJIxp5_ASAP7_75t_R)
+  18.099  953.962 v _328011_/Y (OAI21xp33_ASAP7_75t_R)
+  17.800  971.762 ^ _328012_/Y (A2O1A1Ixp33_ASAP7_75t_R)
+   0.000  971.762 ^ _550749_/D (DFFASRHQNx1_ASAP7_75t_R)
+          971.762   data arrival time
+
+1000.000 1000.000   clock clk (rise edge)
+   0.000 1000.000   clock network delay (ideal)
+   0.000 1000.000   clock reconvergence pessimism
+         1000.000 ^ _550749_/CLK (DFFASRHQNx1_ASAP7_75t_R)
+ -28.203  971.797   library setup time
+          971.797   data required time
+-----------------------------------------------------------
+          971.797   data required time
+         -971.762   data arrival time
+-----------------------------------------------------------
+            0.035   slack (MET)
+
+
+
+=======================================================
+POWER DISSIPATION ESTIMATION AT 1.0 GHz (16x16 ARRAY)
+=======================================================
+
+Group                  Internal  Switching    Leakage      Total
+                          Power      Power      Power      Power (Watts)
+----------------------------------------------------------------
+Sequential             7.14e-02   7.35e-03   5.65e-06   7.88e-02  16.2%
+Combinational          1.93e-01   2.13e-01   2.18e-05   4.06e-01  83.7%
+Clock                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Macro                  0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+Pad                    0.00e+00   0.00e+00   0.00e+00   0.00e+00   0.0%
+----------------------------------------------------------------
+Total                  2.65e-01   2.20e-01   2.74e-05   4.85e-01 100.0%
+                          54.5%      45.5%       0.0%

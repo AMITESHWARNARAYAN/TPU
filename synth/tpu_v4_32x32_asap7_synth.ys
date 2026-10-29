@@ -1,0 +1,39 @@
+# ==============================================================================
+# Google TPU v4 32x32 Systolic TensorCore (1,024 PEs) - ASAP7 (7nm FinFET)
+# Target PDK: ASAP7 7.5T Regular-VT (RVT), Typical-Typical (0.70V, 25C)
+# Scale: 32x32 Array, 1,024 Multiply-Accumulate Units (2.05 TOPS @ 1.0 GHz)
+# Methodology: Hierarchical Standard Cell Synthesis (Industrial ASIC Flow)
+# ==============================================================================
+
+# 1. Load ASAP7 7nm FinFET Liberty Models
+read_liberty -lib pdk/asap7/lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib
+read_liberty -lib pdk/asap7/lib/asap7sc7p5t_INVBUF_RVT_TT_nldm_220122.lib
+read_liberty -lib pdk/asap7/lib/asap7sc7p5t_OA_RVT_TT_nldm_211120.lib
+read_liberty -lib pdk/asap7/lib/asap7sc7p5t_AO_RVT_TT_nldm_211120.lib
+read_liberty -lib pdk/asap7/lib/asap7sc7p5t_SEQ_RVT_TT_nldm_220123.lib
+
+# 2. Read SystemVerilog RTL Sources
+read_verilog -sv   rtl/tpu_v4_exact/tpu_v4_pe.sv   rtl/tpu_v4_exact/tpu_v4_systolic_array.sv   rtl/tpu_v4_exact/tpu_v4_vpu.sv   rtl/tpu_v4_exact/tpu_v4_unified_buffer.sv   rtl/tpu_v4_exact/tpu_v4_weight_buffer.sv   rtl/tpu_v4_exact/tpu_v4_core.sv
+
+# 3. Parameterize Core for 32x32 Systolic Array (1,024 PEs)
+chparam -set N 32 tpu_v4_core
+hierarchy -check -top tpu_v4_core
+
+# 4. Synthesize RTL to Generic Logic Gates (Preserving Sub-Module Hierarchy)
+synth -top tpu_v4_core
+
+# 5. Map Sequential Registers to ASAP7 7nm D-Flip-Flops
+dfflibmap -liberty pdk/asap7/lib/asap7sc7p5t_SEQ_RVT_TT_nldm_220123.lib
+
+# 6. Map Combinational Logic to ASAP7 7nm Standard Cells via ABC
+abc   -liberty pdk/asap7/lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib   -liberty pdk/asap7/lib/asap7sc7p5t_INVBUF_RVT_TT_nldm_220122.lib   -liberty pdk/asap7/lib/asap7sc7p5t_OA_RVT_TT_nldm_211120.lib   -liberty pdk/asap7/lib/asap7sc7p5t_AO_RVT_TT_nldm_211120.lib
+
+# 7. Clean and Verify Mapped Gate-Level Netlist
+clean
+check
+
+# 8. Post-mapping 7nm Cell Area & Standard Cell Statistics
+tee -o synth/asap7_32x32/tpu_v4_core_32x32_post_stat.txt stat   -liberty pdk/asap7/lib/asap7sc7p5t_SIMPLE_RVT_TT_nldm_211120.lib   -liberty pdk/asap7/lib/asap7sc7p5t_INVBUF_RVT_TT_nldm_220122.lib   -liberty pdk/asap7/lib/asap7sc7p5t_OA_RVT_TT_nldm_211120.lib   -liberty pdk/asap7/lib/asap7sc7p5t_AO_RVT_TT_nldm_211120.lib   -liberty pdk/asap7/lib/asap7sc7p5t_SEQ_RVT_TT_nldm_220123.lib
+
+# 9. Export Gate-Level Netlist
+write_verilog -noattr synth/asap7_32x32/tpu_v4_core_32x32_asap7_netlist.v

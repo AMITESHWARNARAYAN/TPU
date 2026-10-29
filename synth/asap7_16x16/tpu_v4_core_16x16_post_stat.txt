@@ -1,0 +1,77 @@
+
+18. Printing statistics.
+
+=== tpu_v4_core ===
+
+   Number of wires:             285048
+   Number of wire bits:         305668
+   Number of public wires:        1046
+   Number of public wire bits:   21666
+   Number of ports:                 21
+   Number of port bits:            944
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:             284393
+     $scopeinfo                    260
+     A2O1A1Ixp33_ASAP7_75t_R      2469
+     A2O1A1O1Ixp25_ASAP7_75t_R     973
+     AND2x2_ASAP7_75t_R           4186
+     AND3x1_ASAP7_75t_R           2078
+     AND4x1_ASAP7_75t_R             80
+     AND5x1_ASAP7_75t_R             17
+     AO211x2_ASAP7_75t_R            50
+     AO21x1_ASAP7_75t_R           4197
+     AO221x1_ASAP7_75t_R            10
+     AO22x1_ASAP7_75t_R             64
+     AO31x2_ASAP7_75t_R             17
+     AO32x1_ASAP7_75t_R             85
+     AO33x2_ASAP7_75t_R              1
+     AOI211xp5_ASAP7_75t_R        1234
+     AOI21xp33_ASAP7_75t_R       11621
+     AOI221xp5_ASAP7_75t_R          52
+     AOI22xp33_ASAP7_75t_R        1176
+     AOI311xp33_ASAP7_75t_R        258
+     AOI31xp33_ASAP7_75t_R         434
+     AOI321xp33_ASAP7_75t_R          3
+     AOI32xp33_ASAP7_75t_R          36
+     AOI33xp33_ASAP7_75t_R           6
+     DFFASRHQNx1_ASAP7_75t_R     19148
+     DFFHQNx1_ASAP7_75t_R        10240
+     INVx1_ASAP7_75t_R           12411
+     MAJIxp5_ASAP7_75t_R         19539
+     MAJx2_ASAP7_75t_R            1177
+     NAND2xp33_ASAP7_75t_R       27793
+     NAND3xp33_ASAP7_75t_R        2893
+     NAND4xp25_ASAP7_75t_R         121
+     NAND5xp2_ASAP7_75t_R           34
+     NOR2xp33_ASAP7_75t_R        29573
+     NOR3xp33_ASAP7_75t_R         4076
+     NOR4xp25_ASAP7_75t_R          645
+     NOR5xp2_ASAP7_75t_R           158
+     O2A1O1Ixp33_ASAP7_75t_R      3063
+     OA211x2_ASAP7_75t_R           694
+     OA21x2_ASAP7_75t_R           3693
+     OA22x2_ASAP7_75t_R            276
+     OA31x2_ASAP7_75t_R              5
+     OAI211xp5_ASAP7_75t_R        1512
+     OAI21xp33_ASAP7_75t_R       35580
+     OAI221xp5_ASAP7_75t_R         624
+     OAI22xp33_ASAP7_75t_R        4683
+     OAI311xp33_ASAP7_75t_R        242
+     OAI31xp33_ASAP7_75t_R        1351
+     OAI321xp33_ASAP7_75t_R          8
+     OAI32xp33_ASAP7_75t_R         177
+     OAI33xp33_ASAP7_75t_R           1
+     OR2x2_ASAP7_75t_R            7805
+     OR3x1_ASAP7_75t_R            3416
+     OR4x1_ASAP7_75t_R             564
+     OR5x1_ASAP7_75t_R              42
+     XNOR2xp5_ASAP7_75t_R        41178
+     XOR2xp5_ASAP7_75t_R         22364
+
+   Area for cell type $scopeinfo is unknown!
+
+   Chip area for module '\tpu_v4_core': 32823.706140
+     of which used for sequential elements: 10244.607840 (31.21%)
+

@@ -98,10 +98,13 @@ module tpu_v4_core #(
 
     assign internal_ub_wr_data = vpu_act_out;
 
+    // Systolic array latency parameter: diagonal input skew (N-1) + vertical propagation (N) = 2*N - 1
+    localparam int LATENCY_OUT = 2 * N - 1;
+
     // Pipeline counters
-    logic [3:0]           step_count;
-    logic [5:0]           matmul_cycle;
-    logic [3:0]           active_k;
+    logic [7:0]           step_count;
+    logic [8:0]           matmul_cycle;
+    logic [7:0]           active_k;
     logic [UB_ADDR_W-1:0] reg_dest_ub;
     logic [WB_ADDR_W-1:0] base_wb_addr;
 
@@ -232,7 +235,7 @@ module tpu_v4_core #(
 
                             3'b010: begin // MATMUL
                                 state               <= MATMUL_EXEC;
-                                active_k            <= (k_length == 0) ? 4'd4 : k_length;
+                                active_k            <= (k_length == 0) ? N[7:0] : k_length;
                                 reg_dest_ub         <= dest_ub_addr;
                                 mxu_enable          <= 1'b1;
                                 internal_ub_rd_en   <= 1'b1;
@@ -291,15 +294,15 @@ module tpu_v4_core #(
                         internal_ub_rd_en   <= 1'b0;
                     end
 
-                    // Output writeback window (emerges at cycle 7 for write at cycle 8)
-                    if (matmul_cycle >= 7 && matmul_cycle < (7 + active_k)) begin
+                    // Parameterized output writeback window (emerges at cycle 2*N-1)
+                    if (matmul_cycle >= LATENCY_OUT && matmul_cycle < (LATENCY_OUT + active_k)) begin
                         internal_ub_wr_en   <= 1'b1;
-                        internal_ub_wr_addr <= reg_dest_ub + (matmul_cycle - 7);
+                        internal_ub_wr_addr <= reg_dest_ub + (matmul_cycle - LATENCY_OUT);
                     end else begin
                         internal_ub_wr_en   <= 1'b0;
                     end
 
-                    if (matmul_cycle == (8 + active_k)) begin
+                    if (matmul_cycle == (LATENCY_OUT + 1 + active_k)) begin
                         state <= FINISH;
                     end
                 end

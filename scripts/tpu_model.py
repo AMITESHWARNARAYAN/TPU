@@ -113,3 +113,4 @@ if __name__ == "__main__":
     
     run_tpu_v4_pipeline(A, W, bias, shift=4, clip_val=127)
     print_systolic_wavefront_trace()
+
