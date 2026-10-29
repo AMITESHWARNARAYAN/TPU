@@ -54,3 +54,4 @@ tee -o synth/asap7/tpu_v4_post_mapping_stat.txt stat \
 # 10. Export ASAP7 Gate-Level Netlist and JSON Representation
 write_verilog -noattr synth/asap7/tpu_v4_core_asap7_netlist.v
 write_json synth/asap7/tpu_v4_core_asap7_netlist.json
+

@@ -1,5 +1,6 @@
-# Google TPU v4 TensorCore ASIC: Dual-Node Silicon Tapeout & Benchmark
+# Google TPU v4 TensorCore ASIC: Dual-Node Silicon Tapeout & Study Guide
 
+[![CI Verification](https://github.com/your-username/tpu_v4_tensorcore/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml)
 [![Hardware: SystemVerilog](https://img.shields.io/badge/HDL-SystemVerilog-blue.svg)](rtl/tpu_v4_exact/)
 [![PDK: SkyWater 130nm](https://img.shields.io/badge/PDK-SkyWater%20SKY130A-brightgreen.svg)](https://github.com/google/skywater-pdk)
 [![PDK: ASAP7 7nm FinFET](https://img.shields.io/badge/PDK-ASAP7%207nm%20FinFET-blueviolet.svg)](https://github.com/The-OpenROAD-Project/asap7)
@@ -8,16 +9,39 @@
 [![Verification: Passed](https://img.shields.io/badge/Verification-100%25%20Passed-success.svg)](tb/)
 [![DRC: 0 Errors](https://img.shields.io/badge/DRC-0%20Errors-brightgreen.svg)](openlane/tpu_v4_exact/final/)
 [![LVS: Clean](https://img.shields.io/badge/LVS-Clean%20(100%25)-brightgreen.svg)](openlane/tpu_v4_exact/final/)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 
-A tape-out ready silicon implementation and multi-node technology scaling study of the **Google TPU v4 TensorCore microarchitecture**, hardened and signed off on:
-1. **SkyWater SKY130A (130nm Planar CMOS)**: Full physical tapeout through OpenLane 2 (DRC/LVS/Antenna clean, closed timing, 63 MB GDSII).
-2. **ASAP7 (7nm Predictive FinFET)**: Sub-nanosecond GHz-class benchmark synthesized and signed off with OpenROAD and Yosys.
+A production-ready, open-source silicon implementation and comprehensive study guide of the **Google TPU v4 TensorCore microarchitecture**.
 
-The microarchitecture faithful to Google's TPU v4 specification features a **Weight-Stationary (WS)** systolic array with double-buffered weights, hardware triangular skew/deskew registers, integrated Vector Processing Unit (VPU) supporting bias addition, ReLU activation, and INT8 re-quantization, dual-port Unified Buffer (VMEM), stationary Weight Buffer, and a matrix instruction sequencing controller.
+This project implements the complete matrix-multiplication accelerator pipeline in cycle-accurate SystemVerilog and hardens it across two physical nodes:
+1. **SkyWater SKY130A (130nm Planar CMOS)**: Complete physical tapeout through OpenLane 2 (DRC/LVS/Antenna clean, 63 MB GDSII layout).
+2. **ASAP7 (7nm FinFET)**: GHz-class predictive FinFET benchmark (1.0 GHz timing closed with OpenROAD multi-VT optimization).
 
 ---
 
-## Layout Gallery (SkyWater SKY130A Physical Tapeout)
+## Table of Contents
+- [Layout Gallery (SkyWater SKY130A)](#layout-gallery-skywater-sky130a)
+- [How It Works: Educational Architecture Guide](#how-it-works-educational-architecture-guide)
+  - [1. Why a Systolic Array?](#1-why-a-systolic-array)
+  - [2. Weight-Stationary (WS) Dataflow](#2-weight-stationary-ws-dataflow)
+  - [3. Triangular Skew & De-skew Mechanics](#3-triangular-skew--de-skew-mechanics)
+  - [4. Vector Processing Unit (VPU)](#4-vector-processing-unit-vpu)
+  - [5. Double-Buffered Weight Registers](#5-double-buffered-weight-registers)
+- [Micro-ISA & Programming Guide](#micro-isa--programming-guide)
+- [Multi-Node Technology Scaling Benchmark: 130nm vs. 7nm FinFET](#multi-node-technology-scaling-benchmark-130nm-vs-7nm-finfet)
+- [Physical Design Signoff Summary (SKY130A)](#physical-design-signoff-summary-sky130a)
+- [Step-by-Step Hands-On Study Labs](#step-by-step-hands-on-study-labs)
+  - [Lab 1: Functional Simulation & Golden Model](#lab-1-functional-simulation--golden-model)
+  - [Lab 2: Waveform Signal Inspection](#lab-2-waveform-signal-inspection)
+  - [Lab 3: Gate-Level Synthesis with Yosys](#lab-3-gate-level-synthesis-with-yosys)
+  - [Lab 4: 1.0 GHz Static Timing Analysis (STA)](#lab-4-10-ghz-static-timing-analysis-sta)
+  - [Lab 5: GDSII Silicon Inspection with KLayout](#lab-5-gdsii-silicon-inspection-with-klayout)
+- [Repository Structure](#repository-structure)
+- [License & Citation](#license--citation)
+
+---
+
+## Layout Gallery (SkyWater SKY130A)
 
 | Full Chip Layout ($940.76 \times 951.48\ \mu\text{m}$) | Signal Routing Channels (Met1..Met3) | Power Distribution Grid (Met4 & Met5) |
 | :---: | :---: | :---: |
@@ -25,49 +49,19 @@ The microarchitecture faithful to Google's TPU v4 specification features a **Wei
 
 ---
 
-## Multi-Node Technology Scaling Benchmark: SKY130 (130nm) vs. ASAP7 (7nm FinFET)
+## How It Works: Educational Architecture Guide
 
-To quantify the impact of process scaling on AI accelerators, the identical cycle-accurate SystemVerilog RTL was synthesized, mapped, and timed across two radically different technology nodes: **SkyWater 130nm Planar CMOS** and **ASAP7 7nm FinFET**.
+### 1. Why a Systolic Array?
+In traditional Von Neumann architectures (CPUs/GPUs), every multiply-accumulate operation requires fetching operands from a register file or cache, resulting in the **"memory wall"** where data movement burns $>90\%$ of the energy.
 
-```
-========================================================================================
-                          PROCESS SCALING COMPARISON
-========================================================================================
-  Metric                      SkyWater SKY130A        ASAP7 FinFET           Scaling Gain
-----------------------------------------------------------------------------------------
-  Technology Node             130nm Bulk CMOS         7nm FinFET (3D Gate)   ~18x Node Shrink
-  Nominal Supply Voltage      1.80 V                  0.70 V                 2.57x Vdd Reduction
-  Standard Cell Height        2.72 µm (12T)           0.27 µm (7.5T)         10.0x Height Reduction
-  Core Clock Frequency        66.7 MHz                1,000.0 MHz (1.0 GHz)  15.0x Clock Speedup 🚀
-  Reg-to-Reg Critical Delay   10.28 ns (Typical)      0.971 ns (Dual-VT)     10.6x Latency Reduction
-  Total Cell Count            18,578 (Synth)          25,006 (Synth)         Mapped Gate Depth
-  Single PE Area              5,300.0 µm²             104.52 µm²             50.7x Smaller PE
-  Total Core Cell Area        205,382 µm² (0.205 mm²) 2,900 µm² (0.0029 mm²) 70.8x Density Boost 🔬
-  Estimated Core Footprint    900 x 900 µm (0.81 mm²) 70 x 70 µm (0.0049 mm²) 165x Area Reduction
-  Total Core Power            59.5 mW (@ 67 MHz)      27.3 mW (@ 1.0 GHz)    2.18x Lower Power
-  Power per Frequency         892 µW / MHz            27.3 µW / MHz          32.7x Energy Efficiency ⚡
-  Physical Signoff            GDSII Tapeout Clean     STA Closed (WNS +8 ps) Production Ready
-========================================================================================
-```
-
-### Key Scaling Insights:
-1. **$70.8\times$ Standard Cell Density Scaling**:
-   The entire TPU v4 TensorCore standard cell area collapses from $205,382\ \mu\text{m}^2$ ($0.205\ \text{mm}^2$) on SKY130 down to just **$2,899.7\ \mu\text{m}^2$ ($0.0029\ \text{mm}^2$)** on ASAP7. At 60% placement utilization, the 7nm FinFET core fits within an astonishing **$70 \times 70\ \mu\text{m}$** micro-footprint.
-2. **$15.0\times$ Frequency Acceleration to 1.0 GHz**:
-   By leveraging 3D FinFET gate electrostatic control and Dual-VT optimization (swapping critical timing paths from Regular-VT to Low-VT), the register-to-register delay is crushed from **$10.28\text{ ns}$ down to $0.971\text{ ns}$**, successfully closing setup timing at **$1.0\text{ GHz}$** ($T_{\text{clk}} = 1000\text{ ps}$, $\text{WNS} = +0.008\text{ ps}$). On pure Regular-VT (RVT), the core operates timing-clean at **$870\text{ MHz}$** ($\text{WNS} = +29.46\text{ ps}$, $\text{TNS} = 0.0\text{ ps}$).
-3. **$32.7\times$ Energy Efficiency Improvement**:
-   Thanks to $V_{\text{DD}}$ scaling ($1.80\text{V} \rightarrow 0.70\text{V}$, yielding a $(1.8/0.7)^2 \approx 6.6\times$ dynamic energy reduction factor) combined with sub-micron interconnect capacitance, total power dissipation at **1.0 GHz is only $27.3\text{ mW}$** (compared to $59.5\text{ mW}$ at 67 MHz on SKY130).
-
----
-
-## Architectural Highlights
+A **systolic array** (coined by H.T. Kung in 1982 and popularized by Google's TPU) solves this by passing data rhythmically like blood through a heart (systole). Once an activation or weight is read from memory, it is reused $N$ times across adjacent neighbor cells without ever returning to memory.
 
 ```mermaid
 flowchart TD
-    subgraph Host_Interface["Host / System Interface"]
+    subgraph Host_Interface["Host / Memory Interface"]
         CMD["Instruction Controller (FSM)"]
-        UB["Unified Buffer / VMEM (64x32-bit)"]
-        WB["Weight Buffer (16x32-bit)"]
+        UB["Unified Buffer / VMEM (64x32-bit Dual-Port)"]
+        WB["Weight Buffer (16x32-bit Stationary Buffer)"]
     end
 
     subgraph TensorCore_MXU["Matrix Multiply Unit (MXU)"]
@@ -94,32 +88,95 @@ flowchart TD
     CMD -.->|"Weight Loading Sync"| WB
 ```
 
-### 1. Weight-Stationary (WS) Systolic Dataflow
-* Unlike Output-Stationary architectures, weights remain stationary in the PE grid while activations stream horizontally from left to right, and partial sums accumulate vertically downward.
-* Column reduction produces $C_{i,j} = \sum_k A_{i,k} \cdot W_{k,j}$.
+### 2. Weight-Stationary (WS) Dataflow
+Google's TPU uses the **Weight-Stationary (WS)** dataflow:
+1. **Weights are pre-loaded** into the local registers of each PE and stay stationary.
+2. **Input activations ($A$) stream horizontally** from left to right.
+3. **Partial sums ($C$) accumulate vertically** from top to bottom.
+4. Each column computes one output column: $C_{i,j} = \sum_{k=0}^{N-1} A_{i,k} \cdot W_{k,j}$.
 
-### 2. Double-Buffered Weight Registers
-* Each PE integrates two 8-bit weight registers:
-  * `weight_shadow`: Shifts new weights vertically in the background while matrix multiplication executes.
-  * `weight_active`: Latches the active weight matrix in a single clock cycle upon `weight_swap`, enabling continuous compute with zero overhead.
+### 3. Triangular Skew & De-skew Mechanics
+Because data propagates through registers one hop per cycle, the inputs and outputs must be diagonally skewed:
 
-### 3. Triangular Skew & De-skew Buffers
-* **Input Skew**: Row $i$ is delayed by $i$ cycles ($0, 1, 2, 3$) to create the diagonal wavefront required for 2D systolic computation.
-* **Output De-skew**: Column $j$ is delayed by $(N - 1 - j)$ cycles ($3, 2, 1, 0$) so that all 4 columns of the resulting row vector emerge simultaneously in the same clock cycle.
+* **Input Skew**: Row $i$ must arrive at PE($i,0$) exactly when the partial sum from Row $i-1$ reaches it:
+  $$\text{Delay}(\text{Row } i) = i \text{ clock cycles} \quad \implies \text{Row 0: 0 cycles, Row 1: 1 cycle, Row 2: 2 cycles, Row 3: 3 cycles}$$
+* **Output De-skew**: Because Column 3 finishes first and Column 0 finishes last, de-skew delay buffers align the output:
+  $$\text{Delay}(\text{Col } j) = (N - 1 - j) \text{ clock cycles} \quad \implies \text{Col 3: 0 cycles, Col 2: 1 cycle, Col 1: 2 cycles, Col 0: 3 cycles}$$
+* **Result**: All 4 columns of output vector $C[i,:]$ emerge **in the exact same clock cycle**, ready for parallel vector processing!
+
+```
+Cycle Timeline:
+Cycle 0: A[0,0] enters PE(0,0)
+Cycle 1: A[1,0] enters PE(1,0)  |  A[0,1] enters PE(0,1)
+Cycle 2: A[2,0] enters PE(2,0)  |  A[1,1] enters PE(1,1)  |  A[0,2] enters PE(0,2)
+Cycle 3: A[3,0] enters PE(3,0)  |  A[2,1] enters PE(2,1)  |  A[1,2] enters PE(1,2)  |  A[0,3] enters PE(0,3)
+... Diagonal wavefront flows across all 16 PEs ...
+Cycle 7: Complete 4-element output row emerges deskewed and time-aligned.
+```
 
 ### 4. Vector Processing Unit (VPU)
-* **Bias Addition**: Adds 32-bit per-column bias values to incoming partial sums.
-* **Non-Linear Activations**: Programmable Pass-Through, standard ReLU, or Clipped ReLU ($[0, \text{clip\_val}]$).
-* **Re-quantization**: Arithmetic right-shift scaling (`>>> shift_amount`) and symmetric saturation to signed 8-bit INT8 ($[-128, 127]$).
+After matrix multiplication, raw 32-bit integer accumulators pass directly into the integrated VPU:
+1. **Bias Add**: $S_{\text{bias}} = S_{\text{acc}} + \text{Bias}[j]$ (32-bit addition).
+2. **Non-Linearity**: $\text{ReLU}(x) = \max(0, x)$ or Clipped-ReLU ($\min(\text{clip}, \max(0, x))$).
+3. **Re-quantization & Saturation**: Scales 32-bit values back to 8-bit inference activations via arithmetic right-shift ($S \gg \text{shift}$) and clamps to $[-128, 127]$ to prevent overflow.
 
-### 5. Memory Subsystem & Controller
-* **Unified Buffer (VMEM)**: Dual-port $64 \times 32$-bit vector memory providing simultaneous host read/write and core streaming/writeback.
-* **Weight Buffer**: $16 \times 32$-bit stationary weight store.
-* **Matrix Instruction FSM**: Decodes and executes `LOAD_WEIGHTS`, `MATMUL`, `SET_BIAS`, and `SET_VPU_CONFIG`.
+### 5. Double-Buffered Weight Registers
+Each PE contains two physical 8-bit registers:
+* `weight_shadow`: Shifts the *next* layer's weights vertically through the array in the background.
+* `weight_active`: Stores the *currently executing* weights.
+* When `weight_swap` is asserted, `weight_active <= weight_shadow` happens in a single cycle, eliminating weight loading stall bubbles completely!
 
 ---
 
-## Physical Design Signoff Summary (SkyWater SKY130A)
+## Micro-ISA & Programming Guide
+
+The core is controlled via 32-bit matrix instructions delivered over `inst_data[31:0]`:
+
+```
+ 31       28 27      24 23             16 15              8 7               0
++-----------+----------+-----------------+-----------------+-----------------+
+|   OPCODE  |  FLAGS   |     LENGTH      |   SRC_ADDR /    |    DST_ADDR     |
+|   (4-bit) |  (4-bit) |     (8-bit)     |   PARAM (8-bit) |     (8-bit)     |
++-----------+----------+-----------------+-----------------+-----------------+
+```
+
+| Opcode | Instruction | Arguments | Function Description |
+| :---: | :--- | :--- | :--- |
+| `0x1` | `LOAD_WEIGHTS` | `len=K` | Shifts $K \times 4$ weight bytes from Weight Buffer into PE shadow registers, then asserts `weight_swap`. |
+| `0x2` | `MATMUL` | `src=UB_addr, dst=UB_addr, len=K` | Streams $K$ activation vectors from Unified Buffer into systolic array, computes $A \times W$, and writes back results to Unified Buffer. |
+| `0x3` | `SET_BIAS` | `col=0..3, val=Bias[col]` | Loads 32-bit per-column bias register into the Vector Processing Unit. |
+| `0x4` | `SET_VPU_CONFIG` | `mode=0..3, shift=0..15, clip=0..127` | Configures activation mode (`00`: Pass, `01`: ReLU, `10`: Clipped-ReLU) and right-shift scaling factor. |
+
+---
+
+## Multi-Node Technology Scaling Benchmark: 130nm vs. 7nm FinFET
+
+To study how transistor physics impacts AI accelerators, the identical cycle-accurate SystemVerilog RTL was synthesized, mapped, and timed across **SkyWater 130nm Bulk CMOS** and **ASAP7 7nm FinFET**.
+
+```
+========================================================================================
+                          PROCESS SCALING COMPARISON
+========================================================================================
+  Metric                      SkyWater SKY130A        ASAP7 FinFET           Scaling Gain
+----------------------------------------------------------------------------------------
+  Technology Node             130nm Bulk CMOS         7nm FinFET (3D Gate)   ~18x Node Shrink
+  Nominal Supply Voltage      1.80 V                  0.70 V                 2.57x Vdd Reduction
+  Standard Cell Height        2.72 µm (12-Track)      0.27 µm (7.5-Track)    10.0x Height Reduction
+  Core Clock Frequency        66.7 MHz                1,000.0 MHz (1.0 GHz)  15.0x Clock Speedup 🚀
+  Reg-to-Reg Critical Delay   10.28 ns (Typical)      0.971 ns (Dual-VT)     10.6x Latency Reduction
+  Total Cell Count            18,578 (Synth)          25,006 (Synth)         Mapped Gate Depth
+  Single PE Area              5,300.0 µm²             104.52 µm²             50.7x Smaller PE
+  Total Core Cell Area        205,382 µm² (0.205 mm²) 2,900 µm² (0.0029 mm²) 70.8x Density Boost 🔬
+  Estimated Core Footprint    900 x 900 µm (0.81 mm²) 70 x 70 µm (0.0049 mm²) 165x Area Reduction
+  Total Core Power            59.5 mW (@ 67 MHz)      27.3 mW (@ 1.0 GHz)    2.18x Lower Power
+  Power per Frequency         892 µW / MHz            27.3 µW / MHz          32.7x Energy Efficiency ⚡
+  Physical Signoff            GDSII Tapeout Clean     STA Closed (WNS +8 ps) Production Ready
+========================================================================================
+```
+
+---
+
+## Physical Design Signoff Summary (SKY130A)
 
 Physical design was completed using OpenLane 2 (flow: `Classic`) with the `sky130_fd_sc_hd` standard cell library.
 
@@ -147,15 +204,100 @@ Physical design was completed using OpenLane 2 (flow: `Classic`) with the `sky13
 
 ---
 
+## Step-by-Step Hands-On Study Labs
+
+Follow these 5 self-contained labs to learn how modern AI chips are simulated, synthesized, timed, and manufactured.
+
+### Lab 1: Functional Simulation & Golden Model
+Run the Python reference model to see the matrix mathematics step-by-step, then verify the cycle-accurate SystemVerilog RTL:
+
+```bash
+# 1. Run Python mathematical pipeline and systolic wavefront explanation
+python3 scripts/tpu_model.py
+
+# 2. Compile and simulate SystemVerilog RTL with Icarus Verilog
+iverilog -g2012 -s tb_tpu_v4_exact -o sim/tb_tpu_v4_exact.vvp \
+  rtl/tpu_v4_exact/*.sv tb/tb_tpu_v4_exact.sv
+
+# 3. Execute simulation
+vvp sim/tb_tpu_v4_exact.vvp
+```
+
+Expected simulation output:
+```text
+================ Verifying Result Matrix C ================
+Row 0: [ 5  8  4  7 ] (Expected: [5, 8, 4, 7])
+Row 1: [ 6  3  3  4 ] (Expected: [6, 3, 3, 4])
+Row 2: [ 5  8  8  3 ] (Expected: [5, 8, 8, 3])
+Row 3: [ 4  3  3  6 ] (Expected: [4, 3, 3, 6])
+===============================================================
+ Matrix Verification Summary: 16 Passed, 0 Failed
+===============================================================
+ALL TPU v4 TESTS PASSED (100% MATCH)
+```
+
+### Lab 2: Waveform Signal Inspection
+To visualize the internal wavefront propagation and register shifts:
+
+```bash
+gtkwave tpu_v4.vcd
+```
+* Key signals to inspect:
+  * `tpu_v4_core.u_mxu.skewed_act`: Observe activation rows staggered by 1 cycle each.
+  * `tpu_v4_core.u_mxu.gen_pe[0].gen_pe_col[0].u_pe.acc_reg`: Follow the multiply-accumulate values.
+  * `tpu_v4_core.u_vpu.vpu_act_out`: See the final ReLU and scaled INT8 values emerge.
+
+### Lab 3: Gate-Level Synthesis with Yosys
+Synthesize the RTL into physical standard cells and analyze area breakdowns:
+
+```bash
+# SkyWater SKY130 Synthesis
+yosys -s synth/tpu_v4_exact_synth.ys
+
+# ASAP7 7nm FinFET Synthesis
+yosys -s synth/tpu_v4_asap7_synth.ys
+```
+* Inspect reports:
+  * [`synth/tpu_v4_post_mapping_stat.txt`](synth/tpu_v4_post_mapping_stat.txt) (SKY130 area & cell counts)
+  * [`synth/asap7/tpu_v4_post_mapping_stat.txt`](synth/asap7/tpu_v4_post_mapping_stat.txt) (7nm FinFET area & cell counts)
+
+### Lab 4: 1.0 GHz Static Timing Analysis (STA)
+Run OpenROAD Static Timing Analysis to inspect setup slack, fanout buffer trees, and multi-VT optimization:
+
+```bash
+openroad -exit synth/asap7/sta_asap7_1ghz_lvt.tcl
+```
+* Inspect output:
+  * [`synth/asap7/sta_1ghz_report.txt`](synth/asap7/sta_1ghz_report.txt): Shows the critical path arriving at **$971\text{ ps}$**, meeting timing at **1.0 GHz** with positive slack.
+
+### Lab 5: GDSII Silicon Inspection with KLayout
+Open the final tape-out layout in KLayout:
+
+```bash
+klayout -l $PDK_ROOT/sky130A/libs.tech/klayout/tech/sky130A.lyp \
+  openlane/tpu_v4_exact/final/gds/tpu_v4_core.gds
+```
+* Press **`F`** to auto-fit the full chip view.
+* Press **`Ctrl + Shift + F`** (Find Cell / Instance) and enter:
+  * `*u_mxu*` $\rightarrow$ Highlights the 4×4 Systolic Array grid.
+  * `*u_unified_buffer*` $\rightarrow$ Highlights the Dual-Port Vector Memory.
+  * `*u_vpu*` $\rightarrow$ Highlights the Vector Processing Unit.
+  * `*u_weight_buffer*` $\rightarrow$ Highlights the Stationary Weight Buffer.
+
+---
+
 ## Repository Structure
 
 ```text
 .
+├── .github/
+│   └── workflows/
+│       └── ci.yml                  # Automated GitHub Actions testbench runner
 ├── docs/
 │   └── images/                     # Rendered chip layout PNGs
 │       ├── tpu_v4_full_layout.png  # Full die view with routing
-│       ├── tpu_v4_power_grid.png   # Met4 & Met5 power straps
-│       └── tpu_v4_routing.png      # Met1..Met3 signal channels
+│       ├── tpu_v4_power_grid.png   # Met4 & Met5 power distribution grid
+│       └── tpu_v4_routing.png      # Met1..Met3 signal routing channels
 ├── openlane/
 │   └── tpu_v4_exact/
 │       ├── config.json             # OpenLane 2 configuration
@@ -169,19 +311,20 @@ Physical design was completed using OpenLane 2 (flow: `Classic`) with the `sky13
 │           ├── metrics.json        # Comprehensive physical metrics
 │           └── metrics.csv         # Signoff metrics CSV
 ├── rtl/
-│   └── tpu_v4_exact/               # SystemVerilog RTL modules
+│   └── tpu_v4_exact/               # Cycle-accurate SystemVerilog modules
 │       ├── tpu_v4_pe.sv            # Double-buffered Weight-Stationary PE
-│       ├── tpu_v4_systolic_array.sv# 4x4 array with skew/deskew
-│       ├── tpu_v4_vpu.sv           # Vector Processing Unit
-│       ├── tpu_v4_unified_buffer.sv# Dual-port activation memory
+│       ├── tpu_v4_systolic_array.sv# 4x4 array with triangular skew/deskew
+│       ├── tpu_v4_vpu.sv           # Vector Processing Unit (Bias, ReLU, INT8)
+│       ├── tpu_v4_unified_buffer.sv# Dual-port Unified Vector Buffer (VMEM)
 │       ├── tpu_v4_weight_buffer.sv # Stationary weight buffer
-│       └── tpu_v4_core.sv          # Top-level TensorCore integration
+│       └── tpu_v4_core.sv          # Top-level TensorCore FSM controller
 ├── scripts/
+│   ├── tpu_model.py                # Educational Python model & wavefront simulator
 │   ├── render_multi_views.py       # Headless KLayout layer renderer
 │   ├── render_png.py               # Single-image layout renderer
 │   └── run_openlane.sh             # Docker OpenLane execution wrapper
 ├── synth/
-│   ├── asap7/                      # ASAP7 (7nm FinFET) benchmark files
+│   ├── asap7/                      # ASAP7 (7nm FinFET) 1.0 GHz benchmark
 │   │   ├── sta_1ghz_report.txt     # OpenROAD STA signoff at 1.0 GHz (MET)
 │   │   ├── sta_870mhz_report.txt   # OpenROAD STA report at 870 MHz (MET)
 │   │   ├── sta_asap7_1ghz_lvt.tcl  # 1.0 GHz Multi-VT STA script
@@ -200,68 +343,18 @@ Physical design was completed using OpenLane 2 (flow: `Classic`) with the `sky13
 
 ---
 
-## Quickstart & Reproduction
+## License & Citation
 
-### 1. Functional Verification (Icarus Verilog)
-Prerequisites: `iverilog` (v12+) and `vvp`.
+This project is licensed under the **Apache 2.0 License** - see the [LICENSE](LICENSE) file for details.
 
-```bash
-# Compile and run matrix multiplication verification
-iverilog -g2012 -s tb_tpu_v4_exact -o sim/tb_tpu_v4_exact.vvp \
-  rtl/tpu_v4_exact/*.sv tb/tb_tpu_v4_exact.sv
+If you use this repository for academic research, coursework, or study, please consider starring ⭐ the repository and citing:
 
-vvp sim/tb_tpu_v4_exact.vvp
+```bibtex
+@misc{tpu_v4_tensorcore_asic,
+  author = {Amit Verma},
+  title = {Google TPU v4 TensorCore ASIC: Dual-Node Silicon Tapeout & Study Guide},
+  year = {2026},
+  publisher = {GitHub},
+  howpublished = {\url{https://github.com/your-username/tpu_v4_tensorcore}}
+}
 ```
-
-Expected output:
-```text
-================ Verifying Result Matrix C ================
-Row 0: [ 5  8  4  7 ] (Expected: [5, 8, 4, 7])
-Row 1: [ 6  3  3  4 ] (Expected: [6, 3, 3, 4])
-Row 2: [ 5  8  8  3 ] (Expected: [5, 8, 8, 3])
-Row 3: [ 4  3  3  6 ] (Expected: [4, 3, 3, 6])
-===============================================================
- Matrix Verification Summary: 16 Passed, 0 Failed
-===============================================================
-ALL TPU v4 TESTS PASSED (100% MATCH)
-```
-
-### 2. ASAP7 (7nm FinFET) 1.0 GHz Synthesis & STA
-Prerequisites: `yosys` (v0.40+) and `openroad/orfs:latest` (or native OpenROAD).
-
-```bash
-# 1. Synthesize TPU v4 core to ASAP7 7nm FinFET gates
-yosys -s synth/tpu_v4_asap7_synth.ys
-
-# 2. Run OpenROAD Static Timing Analysis for 1.0 GHz closure
-openroad -exit synth/asap7/sta_asap7_1ghz_lvt.tcl
-```
-
-### 3. SkyWater SKY130 Physical Tapeout Flow (OpenLane 2 in Docker)
-Prerequisites: Docker with `ghcr.io/efabless/openlane2:2.3.10` and SkyWater SKY130A PDK.
-
-```bash
-./scripts/run_openlane.sh
-```
-
-### 4. Interactive Layout Inspection
-Open the final SKY130 GDSII with KLayout using the official SkyWater layer properties:
-
-```bash
-klayout -l $PDK_ROOT/sky130A/libs.tech/klayout/tech/sky130A.lyp \
-  openlane/tpu_v4_exact/final/gds/tpu_v4_core.gds
-```
-
-To isolate microarchitectural sub-blocks in KLayout:
-* Press **`Ctrl + Shift + F`** $\rightarrow$ **Cells / Instances**.
-* Enter search query:
-  * `*u_mxu*` $\rightarrow$ Highlights the 4×4 Systolic Array.
-  * `*u_unified_buffer*` $\rightarrow$ Highlights the Unified Vector Buffer.
-  * `*u_vpu*` $\rightarrow$ Highlights the Vector Processing Unit.
-  * `*u_weight_buffer*` $\rightarrow$ Highlights the Weight Buffer.
-
----
-
-## License
-
-This project is licensed under the Apache 2.0 License - see the LICENSE file for details.

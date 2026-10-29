@@ -1,0 +1,38 @@
+name: TPU v4 CI Verification
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    name: RTL Simulation & Golden Model Verification
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install EDA Tools & Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y iverilog
+          pip install numpy
+
+      - name: Run Python Golden Mathematical Model
+        run: python3 scripts/tpu_model.py
+
+      - name: Compile & Simulate TPU v4 SystemVerilog Core
+        run: |
+          mkdir -p sim
+          iverilog -g2012 -s tb_tpu_v4_exact -o sim/tb_tpu_v4_exact.vvp \
+            rtl/tpu_v4_exact/*.sv tb/tb_tpu_v4_exact.sv
+          vvp sim/tb_tpu_v4_exact.vvp
