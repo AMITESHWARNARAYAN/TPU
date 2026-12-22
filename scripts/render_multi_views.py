@@ -1,6 +1,6 @@
 import pya
 
-gds_file = "/home/amit/asic/experiments/tpu/tpu_v4/openlane/tpu_v4_exact/runs/run_tpu_v4/final/gds/tpu_v4_core.gds"
+gds_file = "/home/amit/asic/experiments/tpu/tpu_v4/openlane/tpu_v4_exact/final/gds/tpu_v4_core.gds"
 lyp_file = "/home/amit/.volare/sky130A/libs.tech/klayout/tech/sky130A.lyp"
 
 def render(out_png, title, show_layers):
@@ -22,11 +22,11 @@ def render(out_png, title, show_layers):
     print(f"Rendered {title} -> {out_png}")
 
 # Full chip
-render("/home/amit/asic/experiments/tpu/tpu_v4/tpu_v4_full_layout.png", "Full Chip", None)
+render("/home/amit/asic/experiments/tpu/tpu_v4/docs/images/tpu_v4_full_layout.png", "Full Chip", None)
 
 # Power grid only (met4, met5)
-render("/home/amit/asic/experiments/tpu/tpu_v4/tpu_v4_power_grid.png", "Power Grid (Met4, Met5)", ["met4", "met5"])
+render("/home/amit/asic/experiments/tpu/tpu_v4/docs/images/tpu_v4_power_grid.png", "Power Grid (Met4, Met5)", ["met4", "met5"])
 
 # Routing only (met1, met2, met3)
-render("/home/amit/asic/experiments/tpu/tpu_v4/tpu_v4_routing.png", "Signal Routing (Met1..Met3)", ["met1", "met2", "met3"])
+render("/home/amit/asic/experiments/tpu/tpu_v4/docs/images/tpu_v4_routing.png", "Signal Routing (Met1..Met3)", ["met1", "met2", "met3"])
 
