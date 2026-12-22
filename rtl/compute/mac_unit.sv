@@ -4,10 +4,10 @@ module mac_unit #(
     parameter int DATA_W = 8,
     parameter int ACC_W  = 32
 ) (
-    input  logic                     clk,
-    input  logic                     rst_n,
-    input  logic                     enable,
-    input  logic                     clear_acc,
+    input  logic   clk,
+    input  logic   rst_n,
+    input  logic  enable,
+    input  logic   clear_acc,
 
     input  logic signed [DATA_W-1:0] a,
     input  logic signed [DATA_W-1:0] b,
